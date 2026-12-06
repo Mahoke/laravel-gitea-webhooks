@@ -4,4 +4,12 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-final readonly class ForkReceived extends WebhookReceived {}
+use Mahoke\GiteaWebhooks\Payloads\ForkPayload;
+
+final readonly class ForkReceived extends WebhookReceived
+{
+    public function typedPayload(): ForkPayload
+    {
+        return new ForkPayload($this->payload());
+    }
+}

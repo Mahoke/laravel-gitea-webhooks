@@ -51,13 +51,21 @@ use Illuminate\Support\Facades\Event;
 use Mahoke\GiteaWebhooks\Events\WorkflowJobReceived;
 
 Event::listen(WorkflowJobReceived::class, function (WorkflowJobReceived $event): void {
-    $action = $event->delivery->action;
-    $job = $event->payload()['workflow_job'];
+    $payload = $event->typedPayload();
+    $action = $payload->action();
+    $job = $payload->workflowJob();
     // Process the job state and conclusion.
 });
 ~~~
 
 The event-specific classes expose the delivery and its complete payload. The delivery retains the normalized event, specific event type, nullable action, delivery ID, selected headers and exact signed JSON. Payload arrays retain unknown fields. Unknown types dispatch UnknownWebhookReceived. If a sender omits X-Gitea-Event-Type, the package uses X-Gitea-Event and can only resolve what that header identifies.
+
+`typedPayload()` provides read-only accessors for the top-level fields of the 14 Go
+payload structs used by Gitea v28.4.0. Related events share the same payload class.
+Nested objects are PHP arrays. Nullable pointers, nil slices and omitted fields
+return null. Accessing a malformed known field throws `UnexpectedValueException`.
+Use `payload()` or `typedPayload()->toArray()` to read the complete decoded payload,
+including extra fields. Unknown events expose that data through the base payload.
 
 The database scopes deduplication to the endpoint and X-Gitea-Delivery. The default job claims the row and dispatches the Laravel event in one transaction. A thrown synchronous listener rolls back the claim. Queue retries can try again. External side effects and queued listeners need their own idempotency because they can outlive that transaction. Use Laravel's after-commit dispatch for listeners that depend on committed database state.
 
@@ -71,6 +79,10 @@ A successful delivery remains complete on a normal replay. The force flag proces
 ## Coverage
 
 The pinned manifest records all 26 event types from Gitea's AllEvents(), their normalized headers, emitted actions and top-level JSON fields. PHPUnit exercises all 57 event/action combinations with source-derived payloads, and additionally verifies receipt, routing, persistence, duplicate handling, extension points and failure recovery. The homelab exercise triggers the same matrix through Gitea's API and a real Actions runner. See [source inventory](tests/fixtures/gitea-v28.4.0.json), [event mapping](src/GiteaEventResolver.php), and [live evidence](docs/homelab-v28.4.0.json).
+
+For every observed combination, the live receiver compares each typed accessor
+and the complete decoded payload with the signed JSON. The driver also checks the
+live JSON field types against the source inventory.
 
 ~~~sh
 composer install

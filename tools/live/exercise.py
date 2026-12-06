@@ -370,13 +370,24 @@ expected = {
 
 def evidence():
     rows = db.execute("""
-        SELECT c.delivery_id, c.event_name, c.event_type, c.action, d.event_class, c.signed_body, c.name
+        SELECT c.delivery_id, c.event_name, c.event_type, c.action, d.event_class, c.signed_body, c.name,
+               d.payload_class, d.verified_fields
         FROM gitea_webhook_calls c
         JOIN live_dispatches d ON d.delivery_id = c.delivery_id
         WHERE c.processed_at IS NOT NULL
     """).fetchall()
     result, transports = {}, set()
-    for delivery, event, kind, action, event_class, body, endpoint in rows:
+    for (
+        delivery,
+        event,
+        kind,
+        action,
+        event_class,
+        body,
+        endpoint,
+        payload_class,
+        verified,
+    ) in rows:
         payload = json.loads(body)
         repo_name = (payload.get("repository") or {}).get("full_name", "")
         forkee = (payload.get("forkee") or {}).get("full_name", "")
@@ -399,7 +410,14 @@ def evidence():
         if (
             contract["header"] != event
             or event_class.rsplit("\\", 1)[-1] != contract["class"]
+            or payload_class.rsplit("\\", 1)[-1] != contract["struct"]
+            or set(json.loads(verified)) != set(contract["fields"])
             or not required_fields.issubset(payload)
+            or not all(
+                matches_wire_type(payload[name], field["go_type"])
+                for name, field in contract["fields"].items()
+                if name in payload
+            )
         ):
             continue
         transports.add(endpoint)
@@ -408,9 +426,27 @@ def evidence():
             "action": action,
             "delivery_id": delivery,
             "event_class": event_class,
+            "payload_class": payload_class,
             "payload_fields": sorted(payload),
+            "verified_accessors": json.loads(verified),
         }
     return result, transports
+
+
+def matches_wire_type(value, go_type):
+    if go_type.startswith("[]"):
+        return value is None or (
+            isinstance(value, list)
+            and all(matches_wire_type(item, go_type[2:]) for item in value)
+        )
+    if go_type.startswith("*"):
+        expected = str if go_type == "*time.Time" else dict
+        return value is None or isinstance(value, expected)
+    if go_type == "bool":
+        return type(value) is bool
+    if go_type.startswith("int"):
+        return type(value) is int
+    return isinstance(value, str)
 
 
 deadline = time.monotonic() + 50

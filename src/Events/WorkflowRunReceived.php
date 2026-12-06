@@ -4,4 +4,12 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-final readonly class WorkflowRunReceived extends WebhookReceived {}
+use Mahoke\GiteaWebhooks\Payloads\WorkflowRunPayload;
+
+final readonly class WorkflowRunReceived extends WebhookReceived
+{
+    public function typedPayload(): WorkflowRunPayload
+    {
+        return new WorkflowRunPayload($this->payload());
+    }
+}

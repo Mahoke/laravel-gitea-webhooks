@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mahoke\GiteaWebhooks\Events;
 
 use Mahoke\GiteaWebhooks\GiteaWebhookCall;
+use Mahoke\GiteaWebhooks\Payloads\Payload;
 
 abstract readonly class WebhookReceived
 {
@@ -14,5 +15,10 @@ abstract readonly class WebhookReceived
     public function payload(): array
     {
         return $this->delivery->payload;
+    }
+
+    public function typedPayload(): Payload
+    {
+        return new Payload($this->payload());
     }
 }

@@ -1,6 +1,6 @@
 {
   "gitea_version": "28.4.0",
-  "fixture_org": "webhooks-3cbebc77",
+  "fixture_org": "webhooks-13f4dd85",
   "event_type_total": 26,
   "event_types_seen": 26,
   "combinations_total": 57,
@@ -10,23 +10,18 @@
     {
       "event_type": "create",
       "action": null,
-      "delivery_id": "ae392356-36a4-4838-a450-b3e2bdb873b1",
+      "delivery_id": "85f201b4-6100-4f23-9302-6b47b6e14fea",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\CreateReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\CreatePayload",
       "payload_fields": [
         "ref",
         "ref_type",
         "repository",
         "sender",
         "sha"
-      ]
-    },
-    {
-      "event_type": "delete",
-      "action": null,
-      "delivery_id": "3ebb3a6f-1f02-4f52-aedb-2c9aa2432d38",
-      "event_class": "Mahoke\\GiteaWebhooks\\Events\\DeleteReceived",
-      "payload_fields": [
-        "pusher_type",
+      ],
+      "verified_accessors": [
+        "sha",
         "ref",
         "ref_type",
         "repository",
@@ -34,11 +29,38 @@
       ]
     },
     {
+      "event_type": "delete",
+      "action": null,
+      "delivery_id": "c452afea-8899-442b-93c0-f08648f1e192",
+      "event_class": "Mahoke\\GiteaWebhooks\\Events\\DeleteReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\DeletePayload",
+      "payload_fields": [
+        "pusher_type",
+        "ref",
+        "ref_type",
+        "repository",
+        "sender"
+      ],
+      "verified_accessors": [
+        "ref",
+        "ref_type",
+        "pusher_type",
+        "repository",
+        "sender"
+      ]
+    },
+    {
       "event_type": "fork",
       "action": null,
-      "delivery_id": "2cdbaeec-54e6-4231-9bbb-fa3b0cc877c4",
+      "delivery_id": "3f80bca3-e587-408b-b6ac-61319c267993",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\ForkReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\ForkPayload",
       "payload_fields": [
+        "forkee",
+        "repository",
+        "sender"
+      ],
+      "verified_accessors": [
         "forkee",
         "repository",
         "sender"
@@ -47,8 +69,9 @@
     {
       "event_type": "issue_assign",
       "action": "assigned",
-      "delivery_id": "90a53e72-6f93-41ad-958b-5e18a3929b31",
+      "delivery_id": "0e9ba376-db84-4ea3-b492-d084c6bbc154",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueAssignmentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -56,13 +79,23 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "issue_assign",
       "action": "unassigned",
-      "delivery_id": "ec9d8c14-2a10-4371-8b97-7eb4e36455d8",
+      "delivery_id": "e7c9f3af-89f5-4a8b-a77f-8dd5e64a1063",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueAssignmentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -70,13 +103,23 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "issue_comment",
       "action": "created",
-      "delivery_id": "f544a302-ec85-4d11-9201-fec9eaabdb2e",
+      "delivery_id": "e02c8f1a-f8ea-42f7-a4a6-c7e1e85a0d1e",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueCommentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
         "action",
         "comment",
@@ -84,13 +127,24 @@
         "issue",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "issue",
+        "pull_request",
+        "comment",
+        "changes",
+        "repository",
+        "sender",
+        "is_pull"
       ]
     },
     {
       "event_type": "issue_comment",
       "action": "deleted",
-      "delivery_id": "a85f6be1-717e-4994-956c-726dfb9abda1",
+      "delivery_id": "63ac35bf-be82-4f06-9563-30f05954b17e",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueCommentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
         "action",
         "comment",
@@ -98,13 +152,24 @@
         "issue",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "issue",
+        "pull_request",
+        "comment",
+        "changes",
+        "repository",
+        "sender",
+        "is_pull"
       ]
     },
     {
       "event_type": "issue_comment",
       "action": "edited",
-      "delivery_id": "b4347430-0f99-4e13-8114-e10464191188",
+      "delivery_id": "2b315925-6eb9-4ae2-ba9e-be79e833df6d",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueCommentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
         "action",
         "changes",
@@ -113,13 +178,24 @@
         "issue",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "issue",
+        "pull_request",
+        "comment",
+        "changes",
+        "repository",
+        "sender",
+        "is_pull"
       ]
     },
     {
       "event_type": "issue_label",
       "action": "label_cleared",
-      "delivery_id": "2837d05c-9f1b-4d5c-ab0f-320bce45f014",
+      "delivery_id": "2464b940-346c-4b21-8947-96c67a7cbe39",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueLabelReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -127,13 +203,23 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "issue_label",
       "action": "label_updated",
-      "delivery_id": "0f1b265f-f3fb-45cc-b54d-f7b6bacc4da2",
+      "delivery_id": "578bd0fe-8299-4c2a-a837-bd79dfbef3aa",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueLabelReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -141,13 +227,23 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "issue_milestone",
       "action": "demilestoned",
-      "delivery_id": "2b1c36e4-459d-4339-b0d6-1933688769bb",
+      "delivery_id": "7631ced9-8c68-4dfb-9d02-abd4b685a80d",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueMilestoneReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -155,13 +251,23 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "issue_milestone",
       "action": "milestoned",
-      "delivery_id": "a3e3cbc2-fb13-48e5-81bb-18a5e092cb98",
+      "delivery_id": "4e6a1368-e88d-43f6-9b4f-8a53089b3f19",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueMilestoneReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -169,13 +275,23 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "issues",
       "action": "closed",
-      "delivery_id": "260a9cef-6fe0-4214-8b71-436600c33d2a",
+      "delivery_id": "7b4863d2-03ac-460e-8c7f-a0573b0b69b6",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -183,13 +299,23 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "issues",
       "action": "deleted",
-      "delivery_id": "88048bb2-860e-4f70-bfe7-63f86417fc27",
+      "delivery_id": "cc2ac1ba-76ab-4cea-9bd5-506e3025b015",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -197,13 +323,23 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "issues",
       "action": "edited",
-      "delivery_id": "580be1e6-cba8-4861-b494-51e70159c7dc",
+      "delivery_id": "e3307c39-689f-4147-bf88-c7e02d178095",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "changes",
@@ -212,13 +348,23 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "issues",
       "action": "opened",
-      "delivery_id": "6a1e924f-33f4-4dd9-9b66-be5741eac834",
+      "delivery_id": "9a09e2ed-074f-46fa-b1a4-14874a28f9c0",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -226,13 +372,23 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "issues",
       "action": "reopened",
-      "delivery_id": "9923c14b-0871-40d6-b196-d2bdb7f557e9",
+      "delivery_id": "98e39849-b302-48c6-a37d-73e045b404b0",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -240,39 +396,65 @@
         "number",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "number",
+        "changes",
+        "issue",
+        "repository",
+        "sender",
+        "commit_id"
       ]
     },
     {
       "event_type": "package",
       "action": "created",
-      "delivery_id": "2905972e-23f0-4263-9f66-e5ae3adf36b3",
+      "delivery_id": "55c60bd5-0295-48d4-a5f8-623d360096fc",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PackageReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PackagePayload",
       "payload_fields": [
         "action",
         "organization",
         "package",
         "repository",
+        "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "repository",
+        "package",
+        "organization",
         "sender"
       ]
     },
     {
       "event_type": "package",
       "action": "deleted",
-      "delivery_id": "980240d6-887e-49aa-9c99-de3cb10bf1b3",
+      "delivery_id": "d8f228bc-4342-495a-b8a2-f3d2d89afc79",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PackageReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PackagePayload",
       "payload_fields": [
         "action",
         "organization",
         "package",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "repository",
+        "package",
+        "organization",
+        "sender"
       ]
     },
     {
       "event_type": "pull_request",
       "action": "closed",
-      "delivery_id": "4c32898e-15f2-4f53-bd4d-97e0cc93c897",
+      "delivery_id": "0c515d87-b627-4e69-8d43-7fa293263152",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -282,13 +464,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request",
       "action": "deleted",
-      "delivery_id": "c55f8cdf-c803-4fc9-9f5e-ad9a476f4b94",
+      "delivery_id": "9f505f92-c1eb-4ca6-991c-6e85c452e86c",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -298,13 +494,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request",
       "action": "edited",
-      "delivery_id": "77ebdc6b-2cda-4081-99ac-6a6961d61c55",
+      "delivery_id": "cbd9a8fa-7009-4223-aa78-80bac45367ae",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "changes",
@@ -315,13 +525,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request",
       "action": "opened",
-      "delivery_id": "68d435f4-ce43-4537-9780-fdd7610d97d2",
+      "delivery_id": "fd2fb71b-bfe7-42a7-a92a-1e42aefe58f4",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -331,13 +555,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request",
       "action": "reopened",
-      "delivery_id": "857da7ce-276e-4d6a-95e9-945d9eb2b2f4",
+      "delivery_id": "441e4e5b-3d04-49f0-8818-1bd56a330a08",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -347,13 +585,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_assign",
       "action": "assigned",
-      "delivery_id": "770b243f-749c-41fb-9651-e4d30b47e33e",
+      "delivery_id": "160f387e-9b9b-48fa-a8e2-8fd6b7d0ce7a",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestAssignmentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -363,13 +615,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_assign",
       "action": "unassigned",
-      "delivery_id": "8e56aea4-4843-45df-9af6-e872e9724dd2",
+      "delivery_id": "f7ece5b1-79fd-4f30-8ae7-caa60187495f",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestAssignmentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -379,13 +645,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_comment",
       "action": "created",
-      "delivery_id": "8a531402-ffe2-4b34-a109-cbaba351edf0",
+      "delivery_id": "5bb7d9cf-019f-4243-a5f9-5a4203a6ef89",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestCommentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
         "action",
         "comment",
@@ -394,13 +674,24 @@
         "pull_request",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "issue",
+        "pull_request",
+        "comment",
+        "changes",
+        "repository",
+        "sender",
+        "is_pull"
       ]
     },
     {
       "event_type": "pull_request_comment",
       "action": "deleted",
-      "delivery_id": "019a4614-f9f4-42f4-a47f-33d5bd646396",
+      "delivery_id": "010a1921-93f4-45a5-a91d-6fe42dc06baf",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestCommentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
         "action",
         "comment",
@@ -409,13 +700,24 @@
         "pull_request",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "issue",
+        "pull_request",
+        "comment",
+        "changes",
+        "repository",
+        "sender",
+        "is_pull"
       ]
     },
     {
       "event_type": "pull_request_comment",
       "action": "edited",
-      "delivery_id": "daccebdd-d389-44b3-8c73-dc0e3795132d",
+      "delivery_id": "30d42df1-aa5e-4ed4-a5ea-c768fe93c1db",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestCommentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
         "action",
         "changes",
@@ -425,13 +727,24 @@
         "pull_request",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "issue",
+        "pull_request",
+        "comment",
+        "changes",
+        "repository",
+        "sender",
+        "is_pull"
       ]
     },
     {
       "event_type": "pull_request_label",
       "action": "label_cleared",
-      "delivery_id": "ab70f536-d04a-49cd-a137-703bd500dadb",
+      "delivery_id": "f0100536-4e93-4b1d-99d8-60014a8e76e2",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestLabelReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -441,13 +754,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_label",
       "action": "label_updated",
-      "delivery_id": "ba315af7-4f4e-454d-b28b-797333cf2e53",
+      "delivery_id": "1f9ed9df-ad3b-4eb5-b55d-2f61f93ef042",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestLabelReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -457,13 +784,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_milestone",
       "action": "demilestoned",
-      "delivery_id": "325175c9-8d9c-4529-bd38-717bb0d28474",
+      "delivery_id": "35334f57-d346-440e-a72c-0166dabd68a9",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestMilestoneReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -473,13 +814,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_milestone",
       "action": "milestoned",
-      "delivery_id": "cde307c4-2b67-4758-925f-60b74a5b91fb",
+      "delivery_id": "51f12b12-d87c-4b6a-bbef-0eb6a36715b2",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestMilestoneReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -489,13 +844,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_review_approved",
       "action": "reviewed",
-      "delivery_id": "12b36841-eb16-4db6-9373-f00e0c8f86d6",
+      "delivery_id": "f44b5dfe-17a3-4bfa-b279-94ffe78e7ddc",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReviewApprovedReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -505,13 +874,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_review_comment",
       "action": "reviewed",
-      "delivery_id": "614f1ce1-f7e2-4f21-9e5e-8f9f494a4c27",
+      "delivery_id": "0d2bb588-162b-4b97-ab22-6ce512cedc33",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReviewCommentReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -521,13 +904,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_review_rejected",
       "action": "reviewed",
-      "delivery_id": "57ca546b-ef63-4b28-baf9-8e94dec23d85",
+      "delivery_id": "ac479f44-f7cc-42a3-95bf-f3a3954d70b0",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReviewRejectedReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -537,13 +934,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_review_request",
       "action": "review_request_removed",
-      "delivery_id": "6a296153-c476-44a2-99cc-d042baec53e6",
+      "delivery_id": "08ad48ba-4fbe-49b3-b683-b6081ae9f45d",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReviewRequestReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -553,13 +964,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_review_request",
       "action": "review_requested",
-      "delivery_id": "3ba5b686-cb38-4d3e-893e-ddb34d37afa9",
+      "delivery_id": "68bebb34-261c-4a0c-adff-3f0351ded037",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReviewRequestReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "commit_id",
@@ -569,13 +994,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "pull_request_sync",
       "action": "synchronized",
-      "delivery_id": "cc13e7eb-13c5-4f44-a024-14de687586d5",
+      "delivery_id": "376a2add-b49d-438b-a7e4-ad054226b8ac",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestSyncReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
         "action",
         "after",
@@ -587,13 +1026,27 @@
         "requested_reviewer",
         "review",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "before",
+        "after",
+        "number",
+        "changes",
+        "pull_request",
+        "requested_reviewer",
+        "repository",
+        "sender",
+        "commit_id",
+        "review"
       ]
     },
     {
       "event_type": "push",
       "action": null,
-      "delivery_id": "fc82b8c1-a491-4a97-8a02-cf7934a90c0e",
+      "delivery_id": "863569fa-bead-4e21-8c11-f212144edcf1",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PushReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PushPayload",
       "payload_fields": [
         "after",
         "before",
@@ -605,14 +1058,33 @@
         "repository",
         "sender",
         "total_commits"
+      ],
+      "verified_accessors": [
+        "ref",
+        "before",
+        "after",
+        "compare_url",
+        "commits",
+        "total_commits",
+        "head_commit",
+        "repository",
+        "pusher",
+        "sender"
       ]
     },
     {
       "event_type": "release",
       "action": "deleted",
-      "delivery_id": "98cd2e84-b0c7-4b84-936a-a9f881779345",
+      "delivery_id": "de7d2f8d-cc31-47d7-9608-c8c1d80e4e32",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\ReleaseReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\ReleasePayload",
       "payload_fields": [
+        "action",
+        "release",
+        "repository",
+        "sender"
+      ],
+      "verified_accessors": [
         "action",
         "release",
         "repository",
@@ -622,9 +1094,16 @@
     {
       "event_type": "release",
       "action": "published",
-      "delivery_id": "24f581fd-e96a-4c36-9fd3-4dab8945b0ca",
+      "delivery_id": "075af51b-0554-4d79-a9f2-a84e417968a4",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\ReleaseReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\ReleasePayload",
       "payload_fields": [
+        "action",
+        "release",
+        "repository",
+        "sender"
+      ],
+      "verified_accessors": [
         "action",
         "release",
         "repository",
@@ -634,9 +1113,16 @@
     {
       "event_type": "release",
       "action": "updated",
-      "delivery_id": "690bb571-0df2-40a8-9308-01ae5de15e7c",
+      "delivery_id": "da3a277f-0b43-49b6-9962-fbe62f496105",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\ReleaseReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\ReleasePayload",
       "payload_fields": [
+        "action",
+        "release",
+        "repository",
+        "sender"
+      ],
+      "verified_accessors": [
         "action",
         "release",
         "repository",
@@ -646,46 +1132,84 @@
     {
       "event_type": "repository",
       "action": "created",
-      "delivery_id": "df485670-3dec-46cf-a911-82044843ac1d",
+      "delivery_id": "fdaf84cc-51a2-4edb-b171-e9c9d0e05276",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\RepositoryReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\RepositoryPayload",
       "payload_fields": [
         "action",
         "organization",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "repository",
+        "organization",
+        "sender",
+        "changes"
       ]
     },
     {
       "event_type": "repository",
       "action": "deleted",
-      "delivery_id": "66279016-3c7e-41d9-9cf2-9ea335eefb18",
+      "delivery_id": "5d6e0308-ebfe-46b8-b694-6989e37d3345",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\RepositoryReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\RepositoryPayload",
       "payload_fields": [
         "action",
         "organization",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "repository",
+        "organization",
+        "sender",
+        "changes"
       ]
     },
     {
       "event_type": "repository",
       "action": "renamed",
-      "delivery_id": "ed671e90-f11d-4728-a50d-3134e238a61f",
+      "delivery_id": "c4641d13-5b02-4767-9e64-6ce8eb062918",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\RepositoryReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\RepositoryPayload",
       "payload_fields": [
         "action",
         "changes",
         "organization",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "repository",
+        "organization",
+        "sender",
+        "changes"
       ]
     },
     {
       "event_type": "status",
       "action": null,
-      "delivery_id": "3587cb92-a60e-49cb-95a8-46b10d32d258",
+      "delivery_id": "971371ae-f894-4cd2-9145-60772d57694e",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\CommitStatusReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\CommitStatusPayload",
       "payload_fields": [
+        "commit",
+        "context",
+        "created_at",
+        "description",
+        "id",
+        "repository",
+        "sender",
+        "sha",
+        "state",
+        "target_url",
+        "updated_at"
+      ],
+      "verified_accessors": [
         "commit",
         "context",
         "created_at",
@@ -702,99 +1226,160 @@
     {
       "event_type": "wiki",
       "action": "created",
-      "delivery_id": "49b6e00b-a9ef-45fe-8d2a-9b88e7bb173e",
+      "delivery_id": "718b18f2-3884-4c88-91f6-d0c04f8ce3d0",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WikiReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WikiPayload",
       "payload_fields": [
         "action",
         "comment",
         "page",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "repository",
+        "sender",
+        "page",
+        "comment"
       ]
     },
     {
       "event_type": "wiki",
       "action": "deleted",
-      "delivery_id": "021027ab-c02b-4cac-86a4-b95caf9c0b20",
+      "delivery_id": "6dc42aee-6d4d-4387-b5eb-873b12d4a8cb",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WikiReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WikiPayload",
       "payload_fields": [
         "action",
         "comment",
         "page",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "repository",
+        "sender",
+        "page",
+        "comment"
       ]
     },
     {
       "event_type": "wiki",
       "action": "edited",
-      "delivery_id": "16423f23-f3bd-4d01-8d4a-aa7e1a54b0df",
+      "delivery_id": "0a140bd0-598f-4441-aade-7499bdfb3a0c",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WikiReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WikiPayload",
       "payload_fields": [
         "action",
         "comment",
         "page",
         "repository",
         "sender"
+      ],
+      "verified_accessors": [
+        "action",
+        "repository",
+        "sender",
+        "page",
+        "comment"
       ]
     },
     {
       "event_type": "workflow_job",
       "action": "completed",
-      "delivery_id": "629c1f69-8663-453f-9443-f1a826ccc872",
+      "delivery_id": "9bbff76d-de46-41db-b5cd-d236fa3344f5",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowJobReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowJobPayload",
       "payload_fields": [
         "action",
         "organization",
         "repository",
         "sender",
         "workflow_job"
+      ],
+      "verified_accessors": [
+        "action",
+        "workflow_job",
+        "pull_request",
+        "organization",
+        "repository",
+        "sender"
       ]
     },
     {
       "event_type": "workflow_job",
       "action": "in_progress",
-      "delivery_id": "d1722f8e-d222-4d14-9957-3d17020ceb66",
+      "delivery_id": "dfbbc2eb-bbd0-49a4-9378-fef89d25e965",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowJobReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowJobPayload",
       "payload_fields": [
         "action",
         "organization",
         "repository",
         "sender",
         "workflow_job"
+      ],
+      "verified_accessors": [
+        "action",
+        "workflow_job",
+        "pull_request",
+        "organization",
+        "repository",
+        "sender"
       ]
     },
     {
       "event_type": "workflow_job",
       "action": "queued",
-      "delivery_id": "7cbd2260-f1ab-4815-a36d-826370f6c73d",
+      "delivery_id": "0450990c-07e5-4072-a884-23a12e49f066",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowJobReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowJobPayload",
       "payload_fields": [
         "action",
         "organization",
         "repository",
         "sender",
         "workflow_job"
+      ],
+      "verified_accessors": [
+        "action",
+        "workflow_job",
+        "pull_request",
+        "organization",
+        "repository",
+        "sender"
       ]
     },
     {
       "event_type": "workflow_job",
       "action": "waiting",
-      "delivery_id": "3f0cf490-3890-4976-a66c-318c5a3cf715",
+      "delivery_id": "49f9874e-fe5d-4744-ad18-b4d4a4072f74",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowJobReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowJobPayload",
       "payload_fields": [
         "action",
         "organization",
         "repository",
         "sender",
         "workflow_job"
+      ],
+      "verified_accessors": [
+        "action",
+        "workflow_job",
+        "pull_request",
+        "organization",
+        "repository",
+        "sender"
       ]
     },
     {
       "event_type": "workflow_run",
       "action": "completed",
-      "delivery_id": "6a19f84a-85f6-4c2a-9f50-03083dfddcd0",
+      "delivery_id": "8590f815-cd90-4ad7-8ab5-efe8c3e18c21",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowRunReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowRunPayload",
       "payload_fields": [
         "action",
         "organization",
@@ -802,13 +1387,23 @@
         "sender",
         "workflow",
         "workflow_run"
+      ],
+      "verified_accessors": [
+        "action",
+        "workflow",
+        "workflow_run",
+        "pull_request",
+        "organization",
+        "repository",
+        "sender"
       ]
     },
     {
       "event_type": "workflow_run",
       "action": "in_progress",
-      "delivery_id": "f93a4a85-8747-459f-9f1a-1f65e530697f",
+      "delivery_id": "7ea51f2e-2567-4245-8f3b-464d65db1c17",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowRunReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowRunPayload",
       "payload_fields": [
         "action",
         "organization",
@@ -816,13 +1411,23 @@
         "sender",
         "workflow",
         "workflow_run"
+      ],
+      "verified_accessors": [
+        "action",
+        "workflow",
+        "workflow_run",
+        "pull_request",
+        "organization",
+        "repository",
+        "sender"
       ]
     },
     {
       "event_type": "workflow_run",
       "action": "requested",
-      "delivery_id": "e9b8eb77-079b-4d36-a8e8-6a51b642318c",
+      "delivery_id": "5c4c4a0e-01b7-4f46-a6db-e25630a0ec21",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowRunReceived",
+      "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowRunPayload",
       "payload_fields": [
         "action",
         "organization",
@@ -830,6 +1435,15 @@
         "sender",
         "workflow",
         "workflow_run"
+      ],
+      "verified_accessors": [
+        "action",
+        "workflow",
+        "workflow_run",
+        "pull_request",
+        "organization",
+        "repository",
+        "sender"
       ]
     }
   ],

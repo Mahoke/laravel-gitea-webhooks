@@ -4,4 +4,12 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-final readonly class CommitStatusReceived extends WebhookReceived {}
+use Mahoke\GiteaWebhooks\Payloads\CommitStatusPayload;
+
+final readonly class CommitStatusReceived extends WebhookReceived
+{
+    public function typedPayload(): CommitStatusPayload
+    {
+        return new CommitStatusPayload($this->payload());
+    }
+}

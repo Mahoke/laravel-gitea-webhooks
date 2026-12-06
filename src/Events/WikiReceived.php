@@ -4,4 +4,12 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-final readonly class WikiReceived extends WebhookReceived {}
+use Mahoke\GiteaWebhooks\Payloads\WikiPayload;
+
+final readonly class WikiReceived extends WebhookReceived
+{
+    public function typedPayload(): WikiPayload
+    {
+        return new WikiPayload($this->payload());
+    }
+}

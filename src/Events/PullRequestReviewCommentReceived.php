@@ -4,4 +4,12 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-final readonly class PullRequestReviewCommentReceived extends WebhookReceived {}
+use Mahoke\GiteaWebhooks\Payloads\PullRequestPayload;
+
+final readonly class PullRequestReviewCommentReceived extends WebhookReceived
+{
+    public function typedPayload(): PullRequestPayload
+    {
+        return new PullRequestPayload($this->payload());
+    }
+}

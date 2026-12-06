@@ -4,4 +4,12 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-final readonly class CreateReceived extends WebhookReceived {}
+use Mahoke\GiteaWebhooks\Payloads\CreatePayload;
+
+final readonly class CreateReceived extends WebhookReceived
+{
+    public function typedPayload(): CreatePayload
+    {
+        return new CreatePayload($this->payload());
+    }
+}
