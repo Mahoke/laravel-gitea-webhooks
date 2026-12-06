@@ -2,7 +2,10 @@
 
 Run against an isolated Gitea v28.4.0 fixture instance with a working Actions runner registered with the **linux** label. The driver uses an admin API token from an existing fixture setup. It creates a unique organization and a contributor in that fixture instance, triggers webhook deliveries, and checks the corresponding committed rows and Laravel event classes. It reports only identifiers, event metadata and JSON field names. The SQLite database retains the complete synthetic deliveries.
 
-Use a fresh state directory for each run. The receiver compares the array returned by `payload()` with the decoded signed body. The driver validates known fields recursively against the source structs.
+Use a fresh state directory for each run. The receiver verifies the typed payload
+class, accessor values and complete PHP array against the signed JSON. It also
+validates nested fields against the same Gitea structs used for the PHPStan shapes. The driver
+checks the observed JSON types against the upstream manifest.
 
 On the receiver host, place a checkout with Composer dependencies installed on the same Docker network as Gitea. Use a private state directory for the shared secret, SQLite database and report. The following example assumes a Linux Docker host and an existing fixture network.
 

@@ -5,16 +5,20 @@ declare(strict_types=1);
 namespace Mahoke\GiteaWebhooks\Events;
 
 use Mahoke\GiteaWebhooks\GiteaWebhookCall;
+use Mahoke\GiteaWebhooks\Payloads\Payload;
 
-/** @template TPayload of array = array<array-key, mixed> */
 abstract readonly class WebhookReceived
 {
-    /** @param GiteaWebhookCall<TPayload> $delivery */
     public function __construct(public GiteaWebhookCall $delivery) {}
 
-    /** @return TPayload */
-    public function payload(): array
+    /** @return array<array-key, mixed> */
+    public function rawPayload(): array
     {
         return $this->delivery->payload;
+    }
+
+    public function payload(): Payload
+    {
+        return Payload::fromJson($this->delivery->signed_body);
     }
 }

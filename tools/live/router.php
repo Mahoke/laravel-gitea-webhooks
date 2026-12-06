@@ -48,14 +48,31 @@ $app->booted(static function (): void {
             throw new RuntimeException('Unexpected event.');
         }
 
+        $manifest = json_decode(
+            file_get_contents(dirname(__DIR__, 2).'/tests/fixtures/gitea-v28.4.0.json'),
+            true,
+            flags: JSON_THROW_ON_ERROR,
+        );
+        $contract = $manifest['events'][$event->delivery->event_type];
         $wire = json_decode($event->delivery->signed_body, true, flags: JSON_THROW_ON_ERROR | JSON_BIGINT_AS_STRING);
-        if ($event->payload() !== $wire) {
-            throw new RuntimeException('Event payload differs from the signed delivery.');
+        $payload = $event->payload();
+        $expectedClass = 'Mahoke\\GiteaWebhooks\\Payloads\\'.$contract['struct'];
+        if ($payload::class !== $expectedClass || $payload->toArray() !== $wire || $event->rawPayload() !== $wire) {
+            throw new RuntimeException('Typed payload class or array differs from the signed delivery.');
+        }
+
+        foreach ($contract['fields'] as $name => $field) {
+            $method = lcfirst(str_replace(' ', '', ucwords(str_replace('_', ' ', $name))));
+            if ($payload->{$method}() !== ($wire[$name] ?? null)) {
+                throw new RuntimeException("Typed payload field {$name} differs from the Gitea delivery.");
+            }
         }
 
         $event->delivery->getConnection()->table('live_dispatches')->insert([
             'delivery_id' => $event->delivery->delivery_id,
             'event_class' => $class,
+            'payload_class' => $payload::class,
+            'verified_fields' => json_encode(array_keys($contract['fields']), JSON_THROW_ON_ERROR),
         ]);
     });
 });
@@ -66,6 +83,8 @@ if (PHP_SAPI === 'cli') {
             Schema::create('live_dispatches', static function (Blueprint $table): void {
                 $table->string('delivery_id')->primary();
                 $table->string('event_class');
+                $table->string('payload_class');
+                $table->json('verified_fields');
             });
         }
     });

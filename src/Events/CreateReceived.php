@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-use Mahoke\GiteaWebhooks\Payloads\WireShapes;
+use Mahoke\GiteaWebhooks\Payloads\CreatePayload;
 
-/**
- * @phpstan-import-type CreatePayloadData from WireShapes
- *
- * @extends WebhookReceived<CreatePayloadData>
- */
-final readonly class CreateReceived extends WebhookReceived {}
+final readonly class CreateReceived extends WebhookReceived
+{
+    public function payload(): CreatePayload
+    {
+        return CreatePayload::fromJson($this->delivery->signed_body);
+    }
+}

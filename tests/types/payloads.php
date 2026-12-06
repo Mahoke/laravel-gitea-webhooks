@@ -12,7 +12,7 @@ use function PHPStan\Testing\assertType;
 function pushListener(PushReceived $event): void
 {
     $push = $event->payload();
-    $repository = $push['repository'];
+    $repository = $push->repository();
     if ($repository !== null) {
         ['owner' => $owner, 'parent' => $parent, 'permissions' => $permissions] =
             $repository + ['parent' => null, 'permissions' => null];
@@ -20,8 +20,8 @@ function pushListener(PushReceived $event): void
         assertType('string|null', $parent['full_name'] ?? null);
         assertType('bool|null', $permissions['push'] ?? null);
     }
-    assertType('string|null', $push['sender']['username'] ?? null);
-    foreach ($push['commits'] ?? [] as $commit) {
+    assertType('string|null', $push->toArray()['sender']['username'] ?? null);
+    foreach ($push->commits() ?? [] as $commit) {
         if ($commit !== null) {
             assertType('list<string>|null', $commit['added']);
             assertType('string|null', $commit['author']['username'] ?? null);
@@ -31,7 +31,7 @@ function pushListener(PushReceived $event): void
 
 function jobListener(WorkflowJobReceived $event): void
 {
-    $job = $event->payload()['workflow_job'];
+    $job = $event->payload()->workflowJob();
     assertType('string|null', $job['conclusion'] ?? null);
     assertType('int|null', $job['steps'][0]['number'] ?? null);
 }

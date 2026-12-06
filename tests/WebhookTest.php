@@ -61,7 +61,7 @@ final class WebhookTest extends TestCase
 
         self::assertCount(1, $seen);
         $delivery = $seen[0]->delivery;
-        self::assertSame($payload, $seen[0]->payload());
+        self::assertSame($payload, $seen[0]->rawPayload());
         self::assertSame($event, $delivery->event_name);
         self::assertSame($type, $delivery->event_type);
         self::assertSame($action, $delivery->action);
@@ -145,7 +145,7 @@ final class WebhookTest extends TestCase
 
         $this->sendWebhook('{"changed":true}', type: null)->assertConflict();
         Event::assertDispatched(PushReceived::class);
-        Event::assertDispatched(UnknownWebhookReceived::class, static fn ($event) => $event->delivery->action === null && $event->payload()['extra'] === ['future' => true]);
+        Event::assertDispatched(UnknownWebhookReceived::class, static fn ($event) => $event->delivery->action === null && $event->rawPayload()['extra'] === ['future' => true]);
     }
 
     public function test_configured_classes_are_used_per_endpoint(): void

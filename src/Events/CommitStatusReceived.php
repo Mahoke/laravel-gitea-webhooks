@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-use Mahoke\GiteaWebhooks\Payloads\WireShapes;
+use Mahoke\GiteaWebhooks\Payloads\CommitStatusPayload;
 
-/**
- * @phpstan-import-type CommitStatusPayloadData from WireShapes
- *
- * @extends WebhookReceived<CommitStatusPayloadData>
- */
-final readonly class CommitStatusReceived extends WebhookReceived {}
+final readonly class CommitStatusReceived extends WebhookReceived
+{
+    public function payload(): CommitStatusPayload
+    {
+        return CommitStatusPayload::fromJson($this->delivery->signed_body);
+    }
+}

@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-use Mahoke\GiteaWebhooks\Payloads\WireShapes;
+use Mahoke\GiteaWebhooks\Payloads\DeletePayload;
 
-/**
- * @phpstan-import-type DeletePayloadData from WireShapes
- *
- * @extends WebhookReceived<DeletePayloadData>
- */
-final readonly class DeleteReceived extends WebhookReceived {}
+final readonly class DeleteReceived extends WebhookReceived
+{
+    public function payload(): DeletePayload
+    {
+        return DeletePayload::fromJson($this->delivery->signed_body);
+    }
+}
