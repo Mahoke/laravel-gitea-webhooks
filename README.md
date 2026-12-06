@@ -51,25 +51,21 @@ use Illuminate\Support\Facades\Event;
 use Mahoke\GiteaWebhooks\Events\WorkflowJobReceived;
 
 Event::listen(WorkflowJobReceived::class, function (WorkflowJobReceived $event): void {
-    $payload = $event->typedPayload();
-    $action = $payload->action();
-    $jobName = $payload->workflowJob()['name'] ?? null;
+    $payload = $event->payload();
+    $action = $payload['action'];
+    $jobName = $payload['workflow_job']['name'] ?? null;
     // Process the job state and conclusion.
 });
 ~~~
 
 The event-specific classes expose the delivery and its complete payload. The delivery retains the normalized event, specific event type, nullable action, delivery ID, selected headers and exact signed JSON. Payload arrays retain unknown fields. Unknown types dispatch UnknownWebhookReceived. If a sender omits X-Gitea-Event-Type, the package uses X-Gitea-Event and can only resolve what that header identifies.
 
-`typedPayload()` provides read-only accessors for the top-level fields of the 14 Go
-payload structs used by Gitea v28.4.0. Related events share the same payload class.
-Accessors return PHP arrays with named PHPStan shapes derived from the upstream
-structs. For example, PHPStan knows that a commit's `author.username` is a string
-when its author is present, and that `added` is a list of strings or null.
-`toArray()` returns the complete event-specific shape, including additional
-fields received on the wire. Optional keys can be absent, and nullable fields
-can contain null. Creating a typed payload validates the known fields recursively
-and reports the field path if validation fails. The original signed JSON is
-available as `$payload->signedBody`. The `$event->payload()` method returns the raw PHP array.
+Each concrete event declares the PHPStan array shape returned by `payload()`.
+The shapes describe the 14 payload structs and their 34 nested structs in Gitea
+v28.4.0, including optional keys, nullable fields and list element types.
+Listeners receive the stored array, including extra keys. These annotations
+describe the Gitea wire contract. The original signed JSON is available on
+`$event->delivery->signed_body`.
 
 PHPStan can widen the large repository shape after successive optional-key checks.
 When reading several optional repository fields together, destructuring with
@@ -88,9 +84,8 @@ A successful delivery remains complete on a normal replay. The force flag proces
 
 The pinned manifest records all 26 event types from Gitea's AllEvents(), their normalized headers, emitted actions and top-level JSON fields. PHPUnit exercises all 57 event/action combinations with source-derived payloads, and additionally verifies receipt, routing, persistence, duplicate handling, extension points and failure recovery. The homelab exercise triggers the same matrix through Gitea's API and a real Actions runner. See [source inventory](tests/fixtures/gitea-v28.4.0.json), [event mapping](src/GiteaEventResolver.php), and [live evidence](docs/homelab-v28.4.0.json).
 
-For every observed combination, the live receiver compares each typed accessor
-and the complete decoded payload with the signed JSON. The driver also checks the
-live JSON field types against the source inventory.
+The live receiver compares the complete array from `payload()` with the signed
+JSON. The driver checks the nested JSON fields against the pinned source structs.
 
 ~~~sh
 composer install

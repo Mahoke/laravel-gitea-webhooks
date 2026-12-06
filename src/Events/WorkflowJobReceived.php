@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-use Mahoke\GiteaWebhooks\Payloads\WorkflowJobPayload;
+use Mahoke\GiteaWebhooks\Payloads\WireShapes;
 
-final readonly class WorkflowJobReceived extends WebhookReceived
-{
-    public function typedPayload(): WorkflowJobPayload
-    {
-        return WorkflowJobPayload::fromJson($this->delivery->signed_body);
-    }
-}
+/**
+ * @phpstan-import-type WorkflowJobPayloadData from WireShapes
+ *
+ * @extends WebhookReceived<WorkflowJobPayloadData>
+ */
+final readonly class WorkflowJobReceived extends WebhookReceived {}

@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-use Mahoke\GiteaWebhooks\Payloads\WikiPayload;
+use Mahoke\GiteaWebhooks\Payloads\WireShapes;
 
-final readonly class WikiReceived extends WebhookReceived
-{
-    public function typedPayload(): WikiPayload
-    {
-        return WikiPayload::fromJson($this->delivery->signed_body);
-    }
-}
+/**
+ * @phpstan-import-type WikiPayloadData from WireShapes
+ *
+ * @extends WebhookReceived<WikiPayloadData>
+ */
+final readonly class WikiReceived extends WebhookReceived {}

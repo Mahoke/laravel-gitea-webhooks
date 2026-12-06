@@ -12,7 +12,6 @@ parser.add_argument("gitea", type=Path)
 parser.add_argument("--write", action="store_true")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
-output = root / "src/Payloads"
 manifest = json.loads((root / "tests/fixtures/gitea-v28.4.0.json").read_text())
 revision = subprocess.check_output(
     ["git", "-C", args.gitea, "rev-parse", "HEAD"], text=True
@@ -35,8 +34,8 @@ namespace Mahoke\\GiteaWebhooks\\Payloads;
 """
 
 
-def emit(name, contents):
-    path = output / f"{name}.php"
+def emit(relative_path, contents):
+    path = root / relative_path
     if args.write:
         path.write_text(contents, encoding="utf-8", newline="\n")
     elif path.read_text(encoding="utf-8") != contents:
@@ -111,7 +110,6 @@ docs = [
     " * Wire contracts generated from Gitea by tools/payload-shapes.py.",
     " *",
 ]
-table = []
 for name, fields in sorted(schemas.items()):
     if name == "Repository":
         # innerToRepo expands the fork parent exactly once.
@@ -121,68 +119,26 @@ for name, fields in sorted(schemas.items()):
         docs += shape("Repository", fields | {"parent?": "ParentRepository"})
     else:
         docs += shape(name, fields)
-    table += [
-        f"        '{name}' => [",
-        *(f"            '{k}' => '{t}'," for k, t in fields.items()),
-        "        ],",
-    ]
 emit(
-    "WireShapes",
-    header
-    + "\n".join(
-        docs
-        + [
-            " */",
-            "final class WireShapes",
-            "{",
-            "    /** @var array<string, array<string, string>> */",
-            "    public const array FIELDS = [",
-            *table,
-            "    ];",
-            "}",
-            "",
-        ]
-    ),
+    "src/Payloads/WireShapes.php",
+    header + "\n".join(docs + [" */", "final class WireShapes {}", ""]),
+)
+emit(
+    "tests/fixtures/webhook-structs.json",
+    json.dumps(schemas, indent=2, sort_keys=True) + "\n",
 )
 
-for name in payloads:
-    fields = schemas[name]
-    imports = {
-        name,
-        *(t.lstrip("?[]") for t in fields.values() if t.lstrip("?[]") in schemas),
-    }
-    lines = [
-        "/**",
-        *(
-            f" * @phpstan-import-type {item}Data from WireShapes"
-            for item in sorted(imports)
-        ),
-        " *",
-        f" * @extends ShapedPayload<{name}Data>",
-        " */",
-        f"final readonly class {name} extends ShapedPayload",
-        "{",
-    ]
-    for field, t in fields.items():
-        key = field.rstrip("?")
-        optional = key != field
-        typed = php_type(t)
-        if optional and not t.startswith("?"):
-            typed += "|null"
-        base = t.lstrip("?")
-        native = base if base in ("int", "string", "bool") else "array"
-        if lines[-1] != "{":
-            lines.append("")
-        if native == "array":
-            lines.append(f"    /** @return {typed} */")
-        method = re.sub(r"_(\w)", lambda m: m[1].upper(), key)
-        lines += [
-            f"    public function {method}(): {'?' if optional or t.startswith('?') else ''}{native}",
-            "    {",
-            f"        return $this->toArray()['{key}']{' ?? null' if optional else ''};",
-            "    }",
-        ]
-    emit(name, header + "\n".join(lines + ["}", ""]))
+for contract in manifest["events"].values():
+    event = contract["class"]
+    shape_name = contract["struct"] + "Data"
+    emit(
+        f"src/Events/{event}.php",
+        header.replace("Payloads;", "Events;")
+        + "use Mahoke\\GiteaWebhooks\\Payloads\\WireShapes;\n\n"
+        + f"/**\n * @phpstan-import-type {shape_name} from WireShapes\n *\n"
+        + f" * @extends WebhookReceived<{shape_name}>\n */\n"
+        + f"final readonly class {event} extends WebhookReceived {{}}\n",
+    )
 print(
     f"{len(payloads)} payload shapes and {len(schemas) - len(payloads)} nested structs verified"
 )

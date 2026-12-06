@@ -10,6 +10,8 @@ use Spatie\WebhookClient\WebhookConfig;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 /**
+ * @template TPayload of array = array<array-key, mixed>
+ *
  * @phpstan-consistent-constructor
  *
  * @property string $delivery_id
@@ -17,7 +19,7 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
  * @property string $event_type
  * @property string|null $action
  * @property string $signed_body
- * @property array<array-key, mixed> $payload
+ * @property TPayload $payload
  */
 class GiteaWebhookCall extends WebhookCall
 {

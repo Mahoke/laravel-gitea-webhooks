@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-use Mahoke\GiteaWebhooks\Payloads\IssueCommentPayload;
+use Mahoke\GiteaWebhooks\Payloads\WireShapes;
 
-final readonly class IssueCommentReceived extends WebhookReceived
-{
-    public function typedPayload(): IssueCommentPayload
-    {
-        return IssueCommentPayload::fromJson($this->delivery->signed_body);
-    }
-}
+/**
+ * @phpstan-import-type IssueCommentPayloadData from WireShapes
+ *
+ * @extends WebhookReceived<IssueCommentPayloadData>
+ */
+final readonly class IssueCommentReceived extends WebhookReceived {}

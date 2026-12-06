@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Events;
 
-use Mahoke\GiteaWebhooks\Payloads\ReleasePayload;
+use Mahoke\GiteaWebhooks\Payloads\WireShapes;
 
-final readonly class ReleaseReceived extends WebhookReceived
-{
-    public function typedPayload(): ReleasePayload
-    {
-        return ReleasePayload::fromJson($this->delivery->signed_body);
-    }
-}
+/**
+ * @phpstan-import-type ReleasePayloadData from WireShapes
+ *
+ * @extends WebhookReceived<ReleasePayloadData>
+ */
+final readonly class ReleaseReceived extends WebhookReceived {}
