@@ -6,6 +6,7 @@ Receive signed Gitea webhooks and dispatch typed Laravel events using Spatie Web
 
 ~~~sh
 composer require mahoke/laravel-gitea-webhooks
+php artisan vendor:publish --tag=gitea-webhooks-migrations
 php artisan migrate
 ~~~
 
@@ -16,7 +17,7 @@ Set `GITEA_WEBHOOK_SECRET` in your application's environment. In Gitea, add a **
 Register a listener in the `boot()` method of your application's service provider.
 
 ~~~php
-use IlluminateSupportFacadesEvent;
+use Illuminate\Support\Facades\Event;
 use Mahoke\GiteaWebhooks\Events\PushReceived;
 
 Event::listen(PushReceived::class, function (PushReceived $event): void {
