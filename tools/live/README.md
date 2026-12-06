@@ -26,4 +26,4 @@ python3 tools/live/exercise.py /path/to/fixture/state.json .live \
   http://private-receiver:8090/webhooks/gitea/default
 ~~~
 
-The fixture state file must contain base_url and token. Keep it outside version control. The driver writes .live/report.json and exits nonzero if verification is incomplete. Keep the report for the tested commit. Stop the receiver when done. The report names the test organization so the fixture resources can be identified later.
+The fixture state file must contain base_url and token. Keep it outside version control. The driver writes .live/report.json and exits nonzero if verification is incomplete. Keep this report outside Git as a test artifact. Update the [webhook event coverage table](../../docs/webhook-event-coverage.md) when the verified event or action set changes. Stop the receiver when done. The report names the test organization so the fixture resources can be identified later.

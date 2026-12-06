@@ -86,7 +86,7 @@ A successful delivery remains complete on a normal replay. The force flag proces
 
 ## Coverage
 
-The pinned manifest records all 26 event types from Gitea's AllEvents(), their normalized headers, emitted actions and top-level JSON fields. PHPUnit exercises all 57 event/action combinations with source-derived payloads, and additionally verifies receipt, routing, persistence, duplicate handling, extension points and failure recovery. The homelab exercise triggers the same matrix through Gitea's API and a real Actions runner. See [source inventory](tests/fixtures/gitea-v28.4.0.json), [event mapping](src/GiteaEventResolver.php), and [live evidence](docs/homelab-v28.4.0.json).
+The pinned manifest records all 26 event types from Gitea's AllEvents(), their normalized headers, emitted actions and top-level JSON fields. PHPUnit exercises all 57 event/action combinations with source-derived payloads, and additionally verifies receipt, routing, persistence, duplicate handling, extension points and failure recovery. The homelab exercise triggers the same matrix through Gitea's API and a real Actions runner. See [source inventory](tests/fixtures/gitea-v28.4.0.json), [event mapping](src/GiteaEventResolver.php), and [webhook event coverage](docs/webhook-event-coverage.md).
 
 For every observed combination, the live receiver compares each typed accessor
 and the complete decoded payload with the signed JSON. The driver also checks the
