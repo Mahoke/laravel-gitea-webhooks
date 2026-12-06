@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Mahoke\GiteaWebhooks\Payloads;
 
 /**
- * Wire contracts generated from Gitea by tools/payload-shapes.py.
+ * Webhook payload shapes derived from the Gitea v28.4.0 Go structs.
  *
  * @phpstan-type ActionWorkflowData array{
  *     id: string,

@@ -32,5 +32,3 @@ Each row lists the actions observed for the event named in the `X-Gitea-Event-Ty
 | `wiki` | `created`, `deleted`, `edited` |
 | `workflow_job` | `completed`, `in_progress`, `queued`, `waiting` |
 | `workflow_run` | `completed`, `in_progress`, `requested` |
-
-See the [live test runbook](../tools/live/README.md) to reproduce the checks.
