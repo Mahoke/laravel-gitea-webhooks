@@ -4,45 +4,62 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Payloads;
 
-final readonly class IssueCommentPayload extends Payload
+/**
+ * @phpstan-import-type ChangesPayloadData from WireShapes
+ * @phpstan-import-type CommentData from WireShapes
+ * @phpstan-import-type IssueData from WireShapes
+ * @phpstan-import-type IssueCommentPayloadData from WireShapes
+ * @phpstan-import-type PullRequestData from WireShapes
+ * @phpstan-import-type RepositoryData from WireShapes
+ * @phpstan-import-type UserData from WireShapes
+ *
+ * @extends ShapedPayload<IssueCommentPayloadData>
+ */
+final readonly class IssueCommentPayload extends ShapedPayload
 {
     public function action(): string
     {
-        return $this->field('action', 'string');
+        return $this->toArray()['action'];
     }
 
-    public function issue(): ?JsonObject
+    /** @return IssueData|null */
+    public function issue(): ?array
     {
-        return $this->field('issue', 'object', true);
+        return $this->toArray()['issue'];
     }
 
-    public function pullRequest(): ?JsonObject
+    /** @return PullRequestData|null */
+    public function pullRequest(): ?array
     {
-        return $this->field('pull_request', 'object', true);
+        return $this->toArray()['pull_request'] ?? null;
     }
 
-    public function comment(): ?JsonObject
+    /** @return CommentData|null */
+    public function comment(): ?array
     {
-        return $this->field('comment', 'object', true);
+        return $this->toArray()['comment'];
     }
 
-    public function changes(): ?JsonObject
+    /** @return ChangesPayloadData|null */
+    public function changes(): ?array
     {
-        return $this->field('changes', 'object', true);
+        return $this->toArray()['changes'] ?? null;
     }
 
-    public function repository(): ?JsonObject
+    /** @return RepositoryData|null */
+    public function repository(): ?array
     {
-        return $this->field('repository', 'object', true);
+        return $this->toArray()['repository'];
     }
 
-    public function sender(): ?JsonObject
+    /** @return UserData|null */
+    public function sender(): ?array
     {
-        return $this->field('sender', 'object', true);
+        return $this->toArray()['sender'];
     }
 
     public function isPull(): bool
     {
-        return $this->field('is_pull', 'bool');
+        return $this->toArray()['is_pull'];
     }
 }

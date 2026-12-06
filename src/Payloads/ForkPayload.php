@@ -4,20 +4,30 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Payloads;
 
-final readonly class ForkPayload extends Payload
+/**
+ * @phpstan-import-type ForkPayloadData from WireShapes
+ * @phpstan-import-type RepositoryData from WireShapes
+ * @phpstan-import-type UserData from WireShapes
+ *
+ * @extends ShapedPayload<ForkPayloadData>
+ */
+final readonly class ForkPayload extends ShapedPayload
 {
-    public function forkee(): ?JsonObject
+    /** @return RepositoryData|null */
+    public function forkee(): ?array
     {
-        return $this->field('forkee', 'object', true);
+        return $this->toArray()['forkee'];
     }
 
-    public function repository(): ?JsonObject
+    /** @return RepositoryData|null */
+    public function repository(): ?array
     {
-        return $this->field('repository', 'object', true);
+        return $this->toArray()['repository'];
     }
 
-    public function sender(): ?JsonObject
+    /** @return UserData|null */
+    public function sender(): ?array
     {
-        return $this->field('sender', 'object', true);
+        return $this->toArray()['sender'];
     }
 }

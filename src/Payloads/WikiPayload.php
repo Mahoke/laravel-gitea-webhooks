@@ -4,30 +4,39 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Payloads;
 
-final readonly class WikiPayload extends Payload
+/**
+ * @phpstan-import-type RepositoryData from WireShapes
+ * @phpstan-import-type UserData from WireShapes
+ * @phpstan-import-type WikiPayloadData from WireShapes
+ *
+ * @extends ShapedPayload<WikiPayloadData>
+ */
+final readonly class WikiPayload extends ShapedPayload
 {
     public function action(): string
     {
-        return $this->field('action', 'string');
+        return $this->toArray()['action'];
     }
 
-    public function repository(): ?JsonObject
+    /** @return RepositoryData|null */
+    public function repository(): ?array
     {
-        return $this->field('repository', 'object', true);
+        return $this->toArray()['repository'];
     }
 
-    public function sender(): ?JsonObject
+    /** @return UserData|null */
+    public function sender(): ?array
     {
-        return $this->field('sender', 'object', true);
+        return $this->toArray()['sender'];
     }
 
     public function page(): string
     {
-        return $this->field('page', 'string');
+        return $this->toArray()['page'];
     }
 
     public function comment(): string
     {
-        return $this->field('comment', 'string');
+        return $this->toArray()['comment'];
     }
 }

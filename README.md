@@ -53,7 +53,7 @@ use Mahoke\GiteaWebhooks\Events\WorkflowJobReceived;
 Event::listen(WorkflowJobReceived::class, function (WorkflowJobReceived $event): void {
     $payload = $event->typedPayload();
     $action = $payload->action();
-    $jobName = $payload->workflowJob()?->get('name');
+    $jobName = $payload->workflowJob()['name'] ?? null;
     // Process the job state and conclusion.
 });
 ~~~
@@ -62,12 +62,18 @@ The event-specific classes expose the delivery and its complete payload. The del
 
 `typedPayload()` provides read-only accessors for the top-level fields of the 14 Go
 payload structs used by Gitea v28.4.0. Related events share the same payload class.
-Nested objects are `JsonObject` values, and nested lists are `JsonList` values.
-`JsonObject::get()` and `JsonList::$items` expose JSON nodes, scalars and null.
-Nullable pointers, nil slices and omitted fields return null. Accessing a
-malformed known field throws `UnexpectedValueException`. The existing
-`payload()` method returns the decoded PHP array, while `typedPayload()->fields()`
-provides a typed JSON tree including any extra fields.
+Accessors return PHP arrays with named PHPStan shapes derived from the upstream
+structs. For example, PHPStan knows that a commit's `author.username` is a string
+when its author is present, and that `added` is a list of strings or null.
+`toArray()` returns the complete event-specific shape, including additional
+fields received on the wire. Optional keys can be absent, and nullable fields
+can contain null. Creating a typed payload validates the known fields recursively
+and reports the field path if validation fails. The original signed JSON is
+available as `$payload->signedBody`. The `$event->payload()` method returns the raw PHP array.
+
+PHPStan can widen the large repository shape after successive optional-key checks.
+When reading several optional repository fields together, destructuring with
+defaults preserves their individual types, as in the [listener type tests](tests/types/payloads.php).
 
 The database scopes deduplication to the endpoint and X-Gitea-Delivery. The default job claims the row and dispatches the Laravel event in one transaction. A thrown synchronous listener rolls back the claim. Queue retries can try again. External side effects and queued listeners need their own idempotency because they can outlive that transaction. Use Laravel's after-commit dispatch for listeners that depend on committed database state.
 
@@ -93,6 +99,7 @@ composer quality
 composer analyse
 composer coverage
 python tools/verify-upstream.py /path/to/gitea-v28.4.0
+python tools/payload-shapes.py /path/to/gitea-v28.4.0
 ~~~
 
 Run `composer fix` to apply Laravel Pint's formatting rules. PHPStan runs at level 8. The coverage command requires Xdebug and gates on line, branch and path coverage for src/. The live driver creates a unique organization and contributor for its synthetic scenarios. Use it with a disposable Gitea instance and a runner with the linux label. See [homelab runbook](tools/live/README.md).

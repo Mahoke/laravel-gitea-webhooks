@@ -4,56 +4,68 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Payloads;
 
-final readonly class PushPayload extends Payload
+/**
+ * @phpstan-import-type PayloadCommitData from WireShapes
+ * @phpstan-import-type PushPayloadData from WireShapes
+ * @phpstan-import-type RepositoryData from WireShapes
+ * @phpstan-import-type UserData from WireShapes
+ *
+ * @extends ShapedPayload<PushPayloadData>
+ */
+final readonly class PushPayload extends ShapedPayload
 {
     public function ref(): string
     {
-        return $this->field('ref', 'string');
+        return $this->toArray()['ref'];
     }
 
     public function before(): string
     {
-        return $this->field('before', 'string');
+        return $this->toArray()['before'];
     }
 
     public function after(): string
     {
-        return $this->field('after', 'string');
+        return $this->toArray()['after'];
     }
 
     public function compareUrl(): string
     {
-        return $this->field('compare_url', 'string');
+        return $this->toArray()['compare_url'];
     }
 
-    /** @return list<JsonObject|null>|null */
+    /** @return list<PayloadCommitData|null>|null */
     public function commits(): ?array
     {
-        return $this->objectList('commits');
+        return $this->toArray()['commits'];
     }
 
     public function totalCommits(): int
     {
-        return $this->field('total_commits', 'int');
+        return $this->toArray()['total_commits'];
     }
 
-    public function headCommit(): ?JsonObject
+    /** @return PayloadCommitData|null */
+    public function headCommit(): ?array
     {
-        return $this->field('head_commit', 'object', true);
+        return $this->toArray()['head_commit'];
     }
 
-    public function repository(): ?JsonObject
+    /** @return RepositoryData|null */
+    public function repository(): ?array
     {
-        return $this->field('repository', 'object', true);
+        return $this->toArray()['repository'];
     }
 
-    public function pusher(): ?JsonObject
+    /** @return UserData|null */
+    public function pusher(): ?array
     {
-        return $this->field('pusher', 'object', true);
+        return $this->toArray()['pusher'];
     }
 
-    public function sender(): ?JsonObject
+    /** @return UserData|null */
+    public function sender(): ?array
     {
-        return $this->field('sender', 'object', true);
+        return $this->toArray()['sender'];
     }
 }

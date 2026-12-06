@@ -4,25 +4,36 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Payloads;
 
-final readonly class ReleasePayload extends Payload
+/**
+ * @phpstan-import-type ReleaseData from WireShapes
+ * @phpstan-import-type ReleasePayloadData from WireShapes
+ * @phpstan-import-type RepositoryData from WireShapes
+ * @phpstan-import-type UserData from WireShapes
+ *
+ * @extends ShapedPayload<ReleasePayloadData>
+ */
+final readonly class ReleasePayload extends ShapedPayload
 {
     public function action(): string
     {
-        return $this->field('action', 'string');
+        return $this->toArray()['action'];
     }
 
-    public function release(): ?JsonObject
+    /** @return ReleaseData|null */
+    public function release(): ?array
     {
-        return $this->field('release', 'object', true);
+        return $this->toArray()['release'];
     }
 
-    public function repository(): ?JsonObject
+    /** @return RepositoryData|null */
+    public function repository(): ?array
     {
-        return $this->field('repository', 'object', true);
+        return $this->toArray()['repository'];
     }
 
-    public function sender(): ?JsonObject
+    /** @return UserData|null */
+    public function sender(): ?array
     {
-        return $this->field('sender', 'object', true);
+        return $this->toArray()['sender'];
     }
 }

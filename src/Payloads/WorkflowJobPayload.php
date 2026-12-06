@@ -4,35 +4,50 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Payloads;
 
-final readonly class WorkflowJobPayload extends Payload
+/**
+ * @phpstan-import-type ActionWorkflowJobData from WireShapes
+ * @phpstan-import-type OrganizationData from WireShapes
+ * @phpstan-import-type PullRequestData from WireShapes
+ * @phpstan-import-type RepositoryData from WireShapes
+ * @phpstan-import-type UserData from WireShapes
+ * @phpstan-import-type WorkflowJobPayloadData from WireShapes
+ *
+ * @extends ShapedPayload<WorkflowJobPayloadData>
+ */
+final readonly class WorkflowJobPayload extends ShapedPayload
 {
     public function action(): string
     {
-        return $this->field('action', 'string');
+        return $this->toArray()['action'];
     }
 
-    public function workflowJob(): ?JsonObject
+    /** @return ActionWorkflowJobData|null */
+    public function workflowJob(): ?array
     {
-        return $this->field('workflow_job', 'object', true);
+        return $this->toArray()['workflow_job'];
     }
 
-    public function pullRequest(): ?JsonObject
+    /** @return PullRequestData|null */
+    public function pullRequest(): ?array
     {
-        return $this->field('pull_request', 'object', true);
+        return $this->toArray()['pull_request'] ?? null;
     }
 
-    public function organization(): ?JsonObject
+    /** @return OrganizationData|null */
+    public function organization(): ?array
     {
-        return $this->field('organization', 'object', true);
+        return $this->toArray()['organization'] ?? null;
     }
 
-    public function repository(): ?JsonObject
+    /** @return RepositoryData|null */
+    public function repository(): ?array
     {
-        return $this->field('repository', 'object', true);
+        return $this->toArray()['repository'];
     }
 
-    public function sender(): ?JsonObject
+    /** @return UserData|null */
+    public function sender(): ?array
     {
-        return $this->field('sender', 'object', true);
+        return $this->toArray()['sender'];
     }
 }

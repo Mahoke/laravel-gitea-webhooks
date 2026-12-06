@@ -4,60 +4,71 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Payloads;
 
-final readonly class CommitStatusPayload extends Payload
+/**
+ * @phpstan-import-type CommitStatusPayloadData from WireShapes
+ * @phpstan-import-type PayloadCommitData from WireShapes
+ * @phpstan-import-type RepositoryData from WireShapes
+ * @phpstan-import-type UserData from WireShapes
+ *
+ * @extends ShapedPayload<CommitStatusPayloadData>
+ */
+final readonly class CommitStatusPayload extends ShapedPayload
 {
-    public function commit(): ?JsonObject
+    /** @return PayloadCommitData|null */
+    public function commit(): ?array
     {
-        return $this->field('commit', 'object', true);
+        return $this->toArray()['commit'];
     }
 
     public function context(): string
     {
-        return $this->field('context', 'string');
+        return $this->toArray()['context'];
     }
 
     public function createdAt(): string
     {
-        return $this->field('created_at', 'string');
+        return $this->toArray()['created_at'];
     }
 
     public function description(): string
     {
-        return $this->field('description', 'string');
+        return $this->toArray()['description'];
     }
 
     public function id(): int
     {
-        return $this->field('id', 'int');
+        return $this->toArray()['id'];
     }
 
-    public function repository(): ?JsonObject
+    /** @return RepositoryData|null */
+    public function repository(): ?array
     {
-        return $this->field('repository', 'object', true);
+        return $this->toArray()['repository'];
     }
 
-    public function sender(): ?JsonObject
+    /** @return UserData|null */
+    public function sender(): ?array
     {
-        return $this->field('sender', 'object', true);
+        return $this->toArray()['sender'];
     }
 
     public function sha(): string
     {
-        return $this->field('sha', 'string');
+        return $this->toArray()['sha'];
     }
 
     public function state(): string
     {
-        return $this->field('state', 'string');
+        return $this->toArray()['state'];
     }
 
     public function targetUrl(): string
     {
-        return $this->field('target_url', 'string');
+        return $this->toArray()['target_url'];
     }
 
     public function updatedAt(): ?string
     {
-        return $this->field('updated_at', 'string', true);
+        return $this->toArray()['updated_at'];
     }
 }

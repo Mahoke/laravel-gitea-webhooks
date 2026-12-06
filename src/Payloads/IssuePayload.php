@@ -4,40 +4,53 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Payloads;
 
-final readonly class IssuePayload extends Payload
+/**
+ * @phpstan-import-type ChangesPayloadData from WireShapes
+ * @phpstan-import-type IssueData from WireShapes
+ * @phpstan-import-type IssuePayloadData from WireShapes
+ * @phpstan-import-type RepositoryData from WireShapes
+ * @phpstan-import-type UserData from WireShapes
+ *
+ * @extends ShapedPayload<IssuePayloadData>
+ */
+final readonly class IssuePayload extends ShapedPayload
 {
     public function action(): string
     {
-        return $this->field('action', 'string');
+        return $this->toArray()['action'];
     }
 
     public function number(): int
     {
-        return $this->field('number', 'int');
+        return $this->toArray()['number'];
     }
 
-    public function changes(): ?JsonObject
+    /** @return ChangesPayloadData|null */
+    public function changes(): ?array
     {
-        return $this->field('changes', 'object', true);
+        return $this->toArray()['changes'] ?? null;
     }
 
-    public function issue(): ?JsonObject
+    /** @return IssueData|null */
+    public function issue(): ?array
     {
-        return $this->field('issue', 'object', true);
+        return $this->toArray()['issue'];
     }
 
-    public function repository(): ?JsonObject
+    /** @return RepositoryData|null */
+    public function repository(): ?array
     {
-        return $this->field('repository', 'object', true);
+        return $this->toArray()['repository'];
     }
 
-    public function sender(): ?JsonObject
+    /** @return UserData|null */
+    public function sender(): ?array
     {
-        return $this->field('sender', 'object', true);
+        return $this->toArray()['sender'];
     }
 
     public function commitId(): string
     {
-        return $this->field('commit_id', 'string');
+        return $this->toArray()['commit_id'];
     }
 }

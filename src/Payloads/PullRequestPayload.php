@@ -4,60 +4,76 @@ declare(strict_types=1);
 
 namespace Mahoke\GiteaWebhooks\Payloads;
 
-final readonly class PullRequestPayload extends Payload
+/**
+ * @phpstan-import-type ChangesPayloadData from WireShapes
+ * @phpstan-import-type PullRequestData from WireShapes
+ * @phpstan-import-type PullRequestPayloadData from WireShapes
+ * @phpstan-import-type RepositoryData from WireShapes
+ * @phpstan-import-type ReviewPayloadData from WireShapes
+ * @phpstan-import-type UserData from WireShapes
+ *
+ * @extends ShapedPayload<PullRequestPayloadData>
+ */
+final readonly class PullRequestPayload extends ShapedPayload
 {
     public function action(): string
     {
-        return $this->field('action', 'string');
+        return $this->toArray()['action'];
     }
 
     public function before(): ?string
     {
-        return $this->field('before', 'string', true);
+        return $this->toArray()['before'] ?? null;
     }
 
     public function after(): ?string
     {
-        return $this->field('after', 'string', true);
+        return $this->toArray()['after'] ?? null;
     }
 
     public function number(): int
     {
-        return $this->field('number', 'int');
+        return $this->toArray()['number'];
     }
 
-    public function changes(): ?JsonObject
+    /** @return ChangesPayloadData|null */
+    public function changes(): ?array
     {
-        return $this->field('changes', 'object', true);
+        return $this->toArray()['changes'] ?? null;
     }
 
-    public function pullRequest(): ?JsonObject
+    /** @return PullRequestData|null */
+    public function pullRequest(): ?array
     {
-        return $this->field('pull_request', 'object', true);
+        return $this->toArray()['pull_request'];
     }
 
-    public function requestedReviewer(): ?JsonObject
+    /** @return UserData|null */
+    public function requestedReviewer(): ?array
     {
-        return $this->field('requested_reviewer', 'object', true);
+        return $this->toArray()['requested_reviewer'];
     }
 
-    public function repository(): ?JsonObject
+    /** @return RepositoryData|null */
+    public function repository(): ?array
     {
-        return $this->field('repository', 'object', true);
+        return $this->toArray()['repository'];
     }
 
-    public function sender(): ?JsonObject
+    /** @return UserData|null */
+    public function sender(): ?array
     {
-        return $this->field('sender', 'object', true);
+        return $this->toArray()['sender'];
     }
 
     public function commitId(): string
     {
-        return $this->field('commit_id', 'string');
+        return $this->toArray()['commit_id'];
     }
 
-    public function review(): ?JsonObject
+    /** @return ReviewPayloadData|null */
+    public function review(): ?array
     {
-        return $this->field('review', 'object', true);
+        return $this->toArray()['review'];
     }
 }
