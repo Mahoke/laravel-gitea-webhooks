@@ -1,4 +1,4 @@
-# Homelab webhook verification
+# Live webhook verification
 
 Run against an isolated Gitea v28.4.0 fixture instance with a working Actions runner registered with the **linux** label. The driver uses an admin API token from an existing fixture setup. It creates a unique organization and a contributor in that fixture instance, triggers webhook deliveries, and checks the corresponding committed rows and Laravel event classes. It reports only identifiers, event metadata and JSON field names. The SQLite database retains the complete synthetic deliveries.
 
@@ -23,7 +23,7 @@ Run the receiver on an address Gitea can reach. Apply the sender's webhook host 
 
 ~~~sh
 python3 tools/live/exercise.py /path/to/fixture/state.json .live \
-  http://private-receiver:8090/webhooks/gitea/default
+  http://receiver:8090/webhooks/gitea/default
 ~~~
 
 The fixture state file must contain base_url and token. Keep it outside version control. The driver writes .live/report.json and exits nonzero if verification is incomplete. Keep this report outside Git as a test artifact. Update the [webhook event coverage table](../../docs/webhook-event-coverage.md) when the verified event or action set changes. Stop the receiver when done. The report names the test organization so the fixture resources can be identified later.
