@@ -1,6 +1,6 @@
 {
   "gitea_version": "28.4.0",
-  "fixture_org": "webhooks-13f4dd85",
+  "fixture_org": "webhooks-ff639106",
   "event_type_total": 26,
   "event_types_seen": 26,
   "combinations_total": 57,
@@ -10,7 +10,7 @@
     {
       "event_type": "create",
       "action": null,
-      "delivery_id": "85f201b4-6100-4f23-9302-6b47b6e14fea",
+      "delivery_id": "5d505edf-41c2-482e-905f-09933541a7ea",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\CreateReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\CreatePayload",
       "payload_fields": [
@@ -31,7 +31,7 @@
     {
       "event_type": "delete",
       "action": null,
-      "delivery_id": "c452afea-8899-442b-93c0-f08648f1e192",
+      "delivery_id": "6385f6e4-a835-4263-b91c-86c8789ed957",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\DeleteReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\DeletePayload",
       "payload_fields": [
@@ -52,7 +52,7 @@
     {
       "event_type": "fork",
       "action": null,
-      "delivery_id": "3f80bca3-e587-408b-b6ac-61319c267993",
+      "delivery_id": "39df32de-e441-4a75-8849-227025b763f1",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\ForkReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\ForkPayload",
       "payload_fields": [
@@ -69,7 +69,7 @@
     {
       "event_type": "issue_assign",
       "action": "assigned",
-      "delivery_id": "0e9ba376-db84-4ea3-b492-d084c6bbc154",
+      "delivery_id": "bacb4d94-6882-4fad-a156-f381be650593",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueAssignmentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -93,7 +93,7 @@
     {
       "event_type": "issue_assign",
       "action": "unassigned",
-      "delivery_id": "e7c9f3af-89f5-4a8b-a77f-8dd5e64a1063",
+      "delivery_id": "2a6189c1-bda1-4cfd-9857-51ea3cb51967",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueAssignmentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -117,7 +117,7 @@
     {
       "event_type": "issue_comment",
       "action": "created",
-      "delivery_id": "e02c8f1a-f8ea-42f7-a4a6-c7e1e85a0d1e",
+      "delivery_id": "f70493fa-17af-45aa-a576-67290f00a20b",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueCommentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
@@ -142,7 +142,7 @@
     {
       "event_type": "issue_comment",
       "action": "deleted",
-      "delivery_id": "63ac35bf-be82-4f06-9563-30f05954b17e",
+      "delivery_id": "3a34ada1-992c-4847-9726-efb0e6e05de4",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueCommentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
@@ -167,7 +167,7 @@
     {
       "event_type": "issue_comment",
       "action": "edited",
-      "delivery_id": "2b315925-6eb9-4ae2-ba9e-be79e833df6d",
+      "delivery_id": "fc5b595f-3dbd-4641-9e8f-51362064e050",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueCommentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
@@ -193,7 +193,7 @@
     {
       "event_type": "issue_label",
       "action": "label_cleared",
-      "delivery_id": "2464b940-346c-4b21-8947-96c67a7cbe39",
+      "delivery_id": "252c5074-135a-401f-8779-a5dfc4e3c8d6",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueLabelReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -217,7 +217,7 @@
     {
       "event_type": "issue_label",
       "action": "label_updated",
-      "delivery_id": "578bd0fe-8299-4c2a-a837-bd79dfbef3aa",
+      "delivery_id": "14456796-91bc-4f22-9045-91b917660c67",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueLabelReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -241,7 +241,7 @@
     {
       "event_type": "issue_milestone",
       "action": "demilestoned",
-      "delivery_id": "7631ced9-8c68-4dfb-9d02-abd4b685a80d",
+      "delivery_id": "20a48341-ed97-450a-96f7-53cd4b33d607",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueMilestoneReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -265,7 +265,7 @@
     {
       "event_type": "issue_milestone",
       "action": "milestoned",
-      "delivery_id": "4e6a1368-e88d-43f6-9b4f-8a53089b3f19",
+      "delivery_id": "4bd1fea0-ef7c-4b04-937c-42e3b34585d9",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueMilestoneReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -289,7 +289,7 @@
     {
       "event_type": "issues",
       "action": "closed",
-      "delivery_id": "7b4863d2-03ac-460e-8c7f-a0573b0b69b6",
+      "delivery_id": "6264572a-7573-46c2-b7c4-5c387d9cf1a3",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -313,7 +313,7 @@
     {
       "event_type": "issues",
       "action": "deleted",
-      "delivery_id": "cc2ac1ba-76ab-4cea-9bd5-506e3025b015",
+      "delivery_id": "0f26d10a-7945-4f20-8512-f4602d106380",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -337,7 +337,7 @@
     {
       "event_type": "issues",
       "action": "edited",
-      "delivery_id": "e3307c39-689f-4147-bf88-c7e02d178095",
+      "delivery_id": "1d6bfdab-7ec4-4eed-87b7-38062e784e30",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -362,7 +362,7 @@
     {
       "event_type": "issues",
       "action": "opened",
-      "delivery_id": "9a09e2ed-074f-46fa-b1a4-14874a28f9c0",
+      "delivery_id": "e245610b-b183-4944-a82a-ff9b3f7c71bd",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -386,7 +386,7 @@
     {
       "event_type": "issues",
       "action": "reopened",
-      "delivery_id": "98e39849-b302-48c6-a37d-73e045b404b0",
+      "delivery_id": "fd9f7aff-2347-4391-9db9-278fe1494e77",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\IssueReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssuePayload",
       "payload_fields": [
@@ -410,7 +410,7 @@
     {
       "event_type": "package",
       "action": "created",
-      "delivery_id": "55c60bd5-0295-48d4-a5f8-623d360096fc",
+      "delivery_id": "6cee2a8d-b385-4f70-ba57-618e83b39753",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PackageReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PackagePayload",
       "payload_fields": [
@@ -431,7 +431,7 @@
     {
       "event_type": "package",
       "action": "deleted",
-      "delivery_id": "d8f228bc-4342-495a-b8a2-f3d2d89afc79",
+      "delivery_id": "a2df3b73-f95f-4bd1-bdb9-fdc10fca9d8a",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PackageReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PackagePayload",
       "payload_fields": [
@@ -452,7 +452,7 @@
     {
       "event_type": "pull_request",
       "action": "closed",
-      "delivery_id": "0c515d87-b627-4e69-8d43-7fa293263152",
+      "delivery_id": "deaa6463-5bd2-47a5-9fcd-301adb1f92c6",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -482,7 +482,7 @@
     {
       "event_type": "pull_request",
       "action": "deleted",
-      "delivery_id": "9f505f92-c1eb-4ca6-991c-6e85c452e86c",
+      "delivery_id": "49740d5e-33b0-4016-840a-4fbc0ec78145",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -512,7 +512,7 @@
     {
       "event_type": "pull_request",
       "action": "edited",
-      "delivery_id": "cbd9a8fa-7009-4223-aa78-80bac45367ae",
+      "delivery_id": "7b06f166-a443-49f9-ae0a-723b08f09b32",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -543,7 +543,7 @@
     {
       "event_type": "pull_request",
       "action": "opened",
-      "delivery_id": "fd2fb71b-bfe7-42a7-a92a-1e42aefe58f4",
+      "delivery_id": "bcd19cf0-7787-4add-9c71-e25df0524c8a",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -573,7 +573,7 @@
     {
       "event_type": "pull_request",
       "action": "reopened",
-      "delivery_id": "441e4e5b-3d04-49f0-8818-1bd56a330a08",
+      "delivery_id": "ef841805-a0d2-4688-8bca-6ec12f3e8c0d",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -603,7 +603,7 @@
     {
       "event_type": "pull_request_assign",
       "action": "assigned",
-      "delivery_id": "160f387e-9b9b-48fa-a8e2-8fd6b7d0ce7a",
+      "delivery_id": "b66701b5-a2fa-4191-b103-7fdc2a2c6838",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestAssignmentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -633,7 +633,7 @@
     {
       "event_type": "pull_request_assign",
       "action": "unassigned",
-      "delivery_id": "f7ece5b1-79fd-4f30-8ae7-caa60187495f",
+      "delivery_id": "9d0d422d-8645-4021-bb8e-20aca094fb53",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestAssignmentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -663,7 +663,7 @@
     {
       "event_type": "pull_request_comment",
       "action": "created",
-      "delivery_id": "5bb7d9cf-019f-4243-a5f9-5a4203a6ef89",
+      "delivery_id": "4a531044-ce77-48ed-b70a-722d2c8e752f",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestCommentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
@@ -689,7 +689,7 @@
     {
       "event_type": "pull_request_comment",
       "action": "deleted",
-      "delivery_id": "010a1921-93f4-45a5-a91d-6fe42dc06baf",
+      "delivery_id": "f6b07428-5dbe-4264-9cca-21c6bdde6d68",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestCommentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
@@ -715,7 +715,7 @@
     {
       "event_type": "pull_request_comment",
       "action": "edited",
-      "delivery_id": "30d42df1-aa5e-4ed4-a5ea-c768fe93c1db",
+      "delivery_id": "b1dc2868-ad81-4af4-a623-13c96caa2fea",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestCommentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\IssueCommentPayload",
       "payload_fields": [
@@ -742,7 +742,7 @@
     {
       "event_type": "pull_request_label",
       "action": "label_cleared",
-      "delivery_id": "f0100536-4e93-4b1d-99d8-60014a8e76e2",
+      "delivery_id": "73d5430f-cb3d-48b3-bf69-e94880776148",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestLabelReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -772,7 +772,7 @@
     {
       "event_type": "pull_request_label",
       "action": "label_updated",
-      "delivery_id": "1f9ed9df-ad3b-4eb5-b55d-2f61f93ef042",
+      "delivery_id": "86d2bc86-6bb2-4424-88b2-6bba13855d36",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestLabelReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -802,7 +802,7 @@
     {
       "event_type": "pull_request_milestone",
       "action": "demilestoned",
-      "delivery_id": "35334f57-d346-440e-a72c-0166dabd68a9",
+      "delivery_id": "0ef3ac65-ca3b-4edb-b5fb-fbb466515171",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestMilestoneReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -832,7 +832,7 @@
     {
       "event_type": "pull_request_milestone",
       "action": "milestoned",
-      "delivery_id": "51f12b12-d87c-4b6a-bbef-0eb6a36715b2",
+      "delivery_id": "e75df80e-34fb-4c0b-b78f-4bb6952a335a",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestMilestoneReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -862,7 +862,7 @@
     {
       "event_type": "pull_request_review_approved",
       "action": "reviewed",
-      "delivery_id": "f44b5dfe-17a3-4bfa-b279-94ffe78e7ddc",
+      "delivery_id": "62d50b6b-353c-47d7-a04c-7a07e68447b6",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReviewApprovedReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -892,7 +892,7 @@
     {
       "event_type": "pull_request_review_comment",
       "action": "reviewed",
-      "delivery_id": "0d2bb588-162b-4b97-ab22-6ce512cedc33",
+      "delivery_id": "2917586c-a2f7-41d7-afdf-5c37aba66f81",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReviewCommentReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -922,7 +922,7 @@
     {
       "event_type": "pull_request_review_rejected",
       "action": "reviewed",
-      "delivery_id": "ac479f44-f7cc-42a3-95bf-f3a3954d70b0",
+      "delivery_id": "14bdfd83-ef7d-4ce6-b626-aa5bc320bc34",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReviewRejectedReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -952,7 +952,7 @@
     {
       "event_type": "pull_request_review_request",
       "action": "review_request_removed",
-      "delivery_id": "08ad48ba-4fbe-49b3-b683-b6081ae9f45d",
+      "delivery_id": "ea724b09-d9a7-4671-8b8e-099ec5073b0e",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReviewRequestReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -982,7 +982,7 @@
     {
       "event_type": "pull_request_review_request",
       "action": "review_requested",
-      "delivery_id": "68bebb34-261c-4a0c-adff-3f0351ded037",
+      "delivery_id": "09e9e39a-58ec-4f2d-b040-4a0936f7a920",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestReviewRequestReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -1012,7 +1012,7 @@
     {
       "event_type": "pull_request_sync",
       "action": "synchronized",
-      "delivery_id": "376a2add-b49d-438b-a7e4-ad054226b8ac",
+      "delivery_id": "f69d9e3e-e09b-4156-860a-d7426cc3e2c6",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PullRequestSyncReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PullRequestPayload",
       "payload_fields": [
@@ -1044,7 +1044,7 @@
     {
       "event_type": "push",
       "action": null,
-      "delivery_id": "863569fa-bead-4e21-8c11-f212144edcf1",
+      "delivery_id": "c144a273-e85a-4e7b-9af8-f9dc76732398",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\PushReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\PushPayload",
       "payload_fields": [
@@ -1075,7 +1075,7 @@
     {
       "event_type": "release",
       "action": "deleted",
-      "delivery_id": "de7d2f8d-cc31-47d7-9608-c8c1d80e4e32",
+      "delivery_id": "41b89c3a-fa26-4d57-9c69-3f2cb5d44d29",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\ReleaseReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\ReleasePayload",
       "payload_fields": [
@@ -1094,7 +1094,7 @@
     {
       "event_type": "release",
       "action": "published",
-      "delivery_id": "075af51b-0554-4d79-a9f2-a84e417968a4",
+      "delivery_id": "6f0c4c56-5012-4a15-8ddf-fac5023e7e72",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\ReleaseReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\ReleasePayload",
       "payload_fields": [
@@ -1113,7 +1113,7 @@
     {
       "event_type": "release",
       "action": "updated",
-      "delivery_id": "da3a277f-0b43-49b6-9962-fbe62f496105",
+      "delivery_id": "a333eacd-f549-4dbe-84f7-e1d0fc1c53ab",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\ReleaseReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\ReleasePayload",
       "payload_fields": [
@@ -1132,7 +1132,7 @@
     {
       "event_type": "repository",
       "action": "created",
-      "delivery_id": "fdaf84cc-51a2-4edb-b171-e9c9d0e05276",
+      "delivery_id": "35c452de-3078-4f62-9cd2-05f8aec78f57",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\RepositoryReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\RepositoryPayload",
       "payload_fields": [
@@ -1152,7 +1152,7 @@
     {
       "event_type": "repository",
       "action": "deleted",
-      "delivery_id": "5d6e0308-ebfe-46b8-b694-6989e37d3345",
+      "delivery_id": "86a7ffe9-9502-42af-8a27-a3325c24aaae",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\RepositoryReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\RepositoryPayload",
       "payload_fields": [
@@ -1172,7 +1172,7 @@
     {
       "event_type": "repository",
       "action": "renamed",
-      "delivery_id": "c4641d13-5b02-4767-9e64-6ce8eb062918",
+      "delivery_id": "dfd9e262-2038-48a8-b83c-263cb0f32107",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\RepositoryReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\RepositoryPayload",
       "payload_fields": [
@@ -1193,7 +1193,7 @@
     {
       "event_type": "status",
       "action": null,
-      "delivery_id": "971371ae-f894-4cd2-9145-60772d57694e",
+      "delivery_id": "6a2445cd-19ae-44c2-b501-f7c04a721062",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\CommitStatusReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\CommitStatusPayload",
       "payload_fields": [
@@ -1226,7 +1226,7 @@
     {
       "event_type": "wiki",
       "action": "created",
-      "delivery_id": "718b18f2-3884-4c88-91f6-d0c04f8ce3d0",
+      "delivery_id": "c6466c09-d33b-4fbd-bcd8-12302bfc493c",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WikiReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WikiPayload",
       "payload_fields": [
@@ -1247,7 +1247,7 @@
     {
       "event_type": "wiki",
       "action": "deleted",
-      "delivery_id": "6dc42aee-6d4d-4387-b5eb-873b12d4a8cb",
+      "delivery_id": "4f670640-99dd-4c94-8817-79dd67c3a87d",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WikiReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WikiPayload",
       "payload_fields": [
@@ -1268,7 +1268,7 @@
     {
       "event_type": "wiki",
       "action": "edited",
-      "delivery_id": "0a140bd0-598f-4441-aade-7499bdfb3a0c",
+      "delivery_id": "e807de5d-8845-496a-8752-dd7c4bebb869",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WikiReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WikiPayload",
       "payload_fields": [
@@ -1289,7 +1289,7 @@
     {
       "event_type": "workflow_job",
       "action": "completed",
-      "delivery_id": "9bbff76d-de46-41db-b5cd-d236fa3344f5",
+      "delivery_id": "6a4351f0-f569-4ab6-9d19-3e62b7f17dd9",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowJobReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowJobPayload",
       "payload_fields": [
@@ -1311,7 +1311,7 @@
     {
       "event_type": "workflow_job",
       "action": "in_progress",
-      "delivery_id": "dfbbc2eb-bbd0-49a4-9378-fef89d25e965",
+      "delivery_id": "7c7b9318-8ba5-4b12-a19f-dc5d8acc844a",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowJobReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowJobPayload",
       "payload_fields": [
@@ -1333,7 +1333,7 @@
     {
       "event_type": "workflow_job",
       "action": "queued",
-      "delivery_id": "0450990c-07e5-4072-a884-23a12e49f066",
+      "delivery_id": "48c3f6dd-aaa4-45b3-a3b7-6684c273c943",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowJobReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowJobPayload",
       "payload_fields": [
@@ -1355,7 +1355,7 @@
     {
       "event_type": "workflow_job",
       "action": "waiting",
-      "delivery_id": "49f9874e-fe5d-4744-ad18-b4d4a4072f74",
+      "delivery_id": "1821aefb-745b-49c7-8ab7-adf86b1c66dd",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowJobReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowJobPayload",
       "payload_fields": [
@@ -1377,7 +1377,7 @@
     {
       "event_type": "workflow_run",
       "action": "completed",
-      "delivery_id": "8590f815-cd90-4ad7-8ab5-efe8c3e18c21",
+      "delivery_id": "2a5efe5d-f41f-4f8a-9421-f95958c26ec0",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowRunReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowRunPayload",
       "payload_fields": [
@@ -1401,7 +1401,7 @@
     {
       "event_type": "workflow_run",
       "action": "in_progress",
-      "delivery_id": "7ea51f2e-2567-4245-8f3b-464d65db1c17",
+      "delivery_id": "d41e2bca-3810-4da7-8efc-132b6e519f3e",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowRunReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowRunPayload",
       "payload_fields": [
@@ -1425,7 +1425,7 @@
     {
       "event_type": "workflow_run",
       "action": "requested",
-      "delivery_id": "5c4c4a0e-01b7-4f46-a6db-e25630a0ec21",
+      "delivery_id": "98b066fb-b359-4e18-b70b-e9bdaa5e7876",
       "event_class": "Mahoke\\GiteaWebhooks\\Events\\WorkflowRunReceived",
       "payload_class": "Mahoke\\GiteaWebhooks\\Payloads\\WorkflowRunPayload",
       "payload_fields": [

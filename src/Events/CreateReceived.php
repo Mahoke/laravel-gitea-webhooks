@@ -10,6 +10,6 @@ final readonly class CreateReceived extends WebhookReceived
 {
     public function typedPayload(): CreatePayload
     {
-        return new CreatePayload($this->payload());
+        return CreatePayload::fromJson($this->delivery->signed_body);
     }
 }

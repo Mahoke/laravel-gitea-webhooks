@@ -10,6 +10,6 @@ final readonly class WorkflowRunReceived extends WebhookReceived
 {
     public function typedPayload(): WorkflowRunPayload
     {
-        return new WorkflowRunPayload($this->payload());
+        return WorkflowRunPayload::fromJson($this->delivery->signed_body);
     }
 }

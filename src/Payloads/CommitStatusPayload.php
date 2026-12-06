@@ -6,10 +6,9 @@ namespace Mahoke\GiteaWebhooks\Payloads;
 
 final readonly class CommitStatusPayload extends Payload
 {
-    /** @return array<array-key, mixed>|null */
-    public function commit(): ?array
+    public function commit(): ?JsonObject
     {
-        return $this->field('commit', 'array', true);
+        return $this->field('commit', 'object', true);
     }
 
     public function context(): string
@@ -29,19 +28,17 @@ final readonly class CommitStatusPayload extends Payload
 
     public function id(): int
     {
-        return $this->field('id', 'integer');
+        return $this->field('id', 'int');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 
     public function sha(): string

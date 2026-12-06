@@ -11,27 +11,23 @@ final readonly class PackagePayload extends Payload
         return $this->field('action', 'string');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function package(): ?array
+    public function package(): ?JsonObject
     {
-        return $this->field('package', 'array', true);
+        return $this->field('package', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function organization(): ?array
+    public function organization(): ?JsonObject
     {
-        return $this->field('organization', 'array', true);
+        return $this->field('organization', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 }

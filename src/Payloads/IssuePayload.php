@@ -13,31 +13,27 @@ final readonly class IssuePayload extends Payload
 
     public function number(): int
     {
-        return $this->field('number', 'integer');
+        return $this->field('number', 'int');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function changes(): ?array
+    public function changes(): ?JsonObject
     {
-        return $this->field('changes', 'array', true);
+        return $this->field('changes', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function issue(): ?array
+    public function issue(): ?JsonObject
     {
-        return $this->field('issue', 'array', true);
+        return $this->field('issue', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 
     public function commitId(): string

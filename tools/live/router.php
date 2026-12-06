@@ -54,16 +54,17 @@ $app->booted(static function (): void {
             flags: JSON_THROW_ON_ERROR,
         );
         $contract = $manifest['events'][$event->delivery->event_type];
-        $wire = json_decode($event->delivery->signed_body, true, flags: JSON_THROW_ON_ERROR | JSON_BIGINT_AS_STRING);
+        $wire = json_decode($event->delivery->signed_body, flags: JSON_THROW_ON_ERROR | JSON_BIGINT_AS_STRING);
+        $asJson = static fn (mixed $value): string => json_encode($value, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
         $payload = $event->typedPayload();
         $expectedClass = 'Mahoke\\GiteaWebhooks\\Payloads\\'.$contract['struct'];
-        if ($payload::class !== $expectedClass || $payload->toArray() !== $wire) {
+        if ($payload::class !== $expectedClass || $asJson($payload->fields()) !== $asJson($wire)) {
             throw new RuntimeException('Typed payload class or raw round trip differs from the Gitea delivery.');
         }
 
         foreach ($contract['fields'] as $name => $field) {
             $method = lcfirst(str_replace(' ', '', ucwords(str_replace('_', ' ', $name))));
-            if ($payload->{$method}() !== ($wire[$name] ?? null)) {
+            if ($asJson($payload->{$method}()) !== $asJson($wire->{$name} ?? null)) {
                 throw new RuntimeException("Typed payload field {$name} differs from the Gitea delivery.");
             }
         }

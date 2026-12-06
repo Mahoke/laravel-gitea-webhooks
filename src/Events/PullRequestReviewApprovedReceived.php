@@ -10,6 +10,6 @@ final readonly class PullRequestReviewApprovedReceived extends WebhookReceived
 {
     public function typedPayload(): PullRequestPayload
     {
-        return new PullRequestPayload($this->payload());
+        return PullRequestPayload::fromJson($this->delivery->signed_body);
     }
 }

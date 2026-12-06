@@ -11,44 +11,38 @@ final readonly class IssueCommentPayload extends Payload
         return $this->field('action', 'string');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function issue(): ?array
+    public function issue(): ?JsonObject
     {
-        return $this->field('issue', 'array', true);
+        return $this->field('issue', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function pullRequest(): ?array
+    public function pullRequest(): ?JsonObject
     {
-        return $this->field('pull_request', 'array', true);
+        return $this->field('pull_request', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function comment(): ?array
+    public function comment(): ?JsonObject
     {
-        return $this->field('comment', 'array', true);
+        return $this->field('comment', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function changes(): ?array
+    public function changes(): ?JsonObject
     {
-        return $this->field('changes', 'array', true);
+        return $this->field('changes', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 
     public function isPull(): bool
     {
-        return $this->field('is_pull', 'boolean');
+        return $this->field('is_pull', 'bool');
     }
 }

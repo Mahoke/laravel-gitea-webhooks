@@ -10,6 +10,6 @@ final readonly class IssueLabelReceived extends WebhookReceived
 {
     public function typedPayload(): IssuePayload
     {
-        return new IssuePayload($this->payload());
+        return IssuePayload::fromJson($this->delivery->signed_body);
     }
 }

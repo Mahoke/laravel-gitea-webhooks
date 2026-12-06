@@ -10,6 +10,6 @@ final readonly class IssueCommentReceived extends WebhookReceived
 {
     public function typedPayload(): IssueCommentPayload
     {
-        return new IssueCommentPayload($this->payload());
+        return IssueCommentPayload::fromJson($this->delivery->signed_body);
     }
 }

@@ -10,6 +10,6 @@ final readonly class DeleteReceived extends WebhookReceived
 {
     public function typedPayload(): DeletePayload
     {
-        return new DeletePayload($this->payload());
+        return DeletePayload::fromJson($this->delivery->signed_body);
     }
 }

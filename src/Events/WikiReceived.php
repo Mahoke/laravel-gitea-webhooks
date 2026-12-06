@@ -10,6 +10,6 @@ final readonly class WikiReceived extends WebhookReceived
 {
     public function typedPayload(): WikiPayload
     {
-        return new WikiPayload($this->payload());
+        return WikiPayload::fromJson($this->delivery->signed_body);
     }
 }

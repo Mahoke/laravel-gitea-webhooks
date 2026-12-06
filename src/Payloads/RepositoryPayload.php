@@ -11,27 +11,23 @@ final readonly class RepositoryPayload extends Payload
         return $this->field('action', 'string');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function organization(): ?array
+    public function organization(): ?JsonObject
     {
-        return $this->field('organization', 'array', true);
+        return $this->field('organization', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function changes(): ?array
+    public function changes(): ?JsonObject
     {
-        return $this->field('changes', 'array', true);
+        return $this->field('changes', 'object', true);
     }
 }

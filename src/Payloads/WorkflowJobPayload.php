@@ -11,33 +11,28 @@ final readonly class WorkflowJobPayload extends Payload
         return $this->field('action', 'string');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function workflowJob(): ?array
+    public function workflowJob(): ?JsonObject
     {
-        return $this->field('workflow_job', 'array', true);
+        return $this->field('workflow_job', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function pullRequest(): ?array
+    public function pullRequest(): ?JsonObject
     {
-        return $this->field('pull_request', 'array', true);
+        return $this->field('pull_request', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function organization(): ?array
+    public function organization(): ?JsonObject
     {
-        return $this->field('organization', 'array', true);
+        return $this->field('organization', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 }

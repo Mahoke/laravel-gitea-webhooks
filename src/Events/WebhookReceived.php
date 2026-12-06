@@ -19,6 +19,6 @@ abstract readonly class WebhookReceived
 
     public function typedPayload(): Payload
     {
-        return new Payload($this->payload());
+        return Payload::fromJson($this->delivery->signed_body);
     }
 }

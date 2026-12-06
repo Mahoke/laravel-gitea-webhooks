@@ -6,16 +6,27 @@ namespace Mahoke\GiteaWebhooks\Payloads;
 
 use UnexpectedValueException;
 
-/** @phpstan-type FieldTypes array{boolean: bool, integer: int, string: string, array: array<array-key, mixed>} */
+/** @phpstan-type FieldTypes array{bool: bool, int: int, string: string, object: JsonObject, list: JsonList} */
 readonly class Payload
 {
-    /** @param array<array-key, mixed> $data */
-    public function __construct(private array $data) {}
+    private const array FIELD_TYPES = [
+        'bool' => 'bool',
+        'int' => 'int',
+        'string' => 'string',
+        'object' => JsonObject::class,
+        'list' => JsonList::class,
+    ];
 
-    /** @return array<array-key, mixed> */
-    public function toArray(): array
+    final public function __construct(private JsonObject $fields) {}
+
+    public static function fromJson(string $json): static
     {
-        return $this->data;
+        return new static(JsonObject::decode($json));
+    }
+
+    public function fields(): JsonObject
+    {
+        return $this->fields;
     }
 
     /**
@@ -26,35 +37,33 @@ readonly class Payload
      * @param  N  $nullable
      * @return (N is true ? FieldTypes[T]|null : FieldTypes[T])
      */
-    protected function field(string $key, string $type, bool $nullable = false): mixed
+    protected function field(string $key, string $type, bool $nullable = false): JsonObject|JsonList|bool|int|string|null
     {
-        $value = $this->data[$key] ?? null;
+        $value = $this->fields->get($key);
 
         if ($value === null) {
             if ($nullable) {
                 return null;
             }
-        } elseif (gettype($value) === $type) {
-            return $value;
+        } elseif (! is_float($value)) {
+            if (get_debug_type($value) === self::FIELD_TYPES[$type]) {
+                return $value;
+            }
         }
 
         throw new UnexpectedValueException("Webhook payload field {$key} must be of type {$type}.");
     }
 
-    /** @return list<array<array-key, mixed>|null>|null */
+    /** @return list<JsonObject|null>|null */
     protected function objectList(string $key): ?array
     {
-        $items = $this->field($key, 'array', true);
-        if ($items === null) {
+        $list = $this->field($key, 'list', true);
+        if ($list === null) {
             return null;
         }
 
-        if (! array_is_list($items)) {
-            throw new UnexpectedValueException("Webhook payload field {$key} must be a list.");
-        }
-
-        return array_map(static function (mixed $item) use ($key): ?array {
-            if (is_array($item)) {
+        return array_map(static function (JsonObject|JsonList|bool|float|int|string|null $item) use ($key): ?JsonObject {
+            if ($item instanceof JsonObject) {
                 return $item;
             }
 
@@ -63,6 +72,6 @@ readonly class Payload
             }
 
             throw new UnexpectedValueException("Webhook payload field {$key} must contain objects or null.");
-        }, $items);
+        }, $list->items);
     }
 }

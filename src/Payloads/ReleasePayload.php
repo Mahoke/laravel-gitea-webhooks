@@ -11,21 +11,18 @@ final readonly class ReleasePayload extends Payload
         return $this->field('action', 'string');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function release(): ?array
+    public function release(): ?JsonObject
     {
-        return $this->field('release', 'array', true);
+        return $this->field('release', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 }

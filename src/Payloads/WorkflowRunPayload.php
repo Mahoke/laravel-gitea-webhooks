@@ -11,39 +11,33 @@ final readonly class WorkflowRunPayload extends Payload
         return $this->field('action', 'string');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function workflow(): ?array
+    public function workflow(): ?JsonObject
     {
-        return $this->field('workflow', 'array', true);
+        return $this->field('workflow', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function workflowRun(): ?array
+    public function workflowRun(): ?JsonObject
     {
-        return $this->field('workflow_run', 'array', true);
+        return $this->field('workflow_run', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function pullRequest(): ?array
+    public function pullRequest(): ?JsonObject
     {
-        return $this->field('pull_request', 'array', true);
+        return $this->field('pull_request', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function organization(): ?array
+    public function organization(): ?JsonObject
     {
-        return $this->field('organization', 'array', true);
+        return $this->field('organization', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 }

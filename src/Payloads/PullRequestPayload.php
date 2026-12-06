@@ -23,37 +23,32 @@ final readonly class PullRequestPayload extends Payload
 
     public function number(): int
     {
-        return $this->field('number', 'integer');
+        return $this->field('number', 'int');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function changes(): ?array
+    public function changes(): ?JsonObject
     {
-        return $this->field('changes', 'array', true);
+        return $this->field('changes', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function pullRequest(): ?array
+    public function pullRequest(): ?JsonObject
     {
-        return $this->field('pull_request', 'array', true);
+        return $this->field('pull_request', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function requestedReviewer(): ?array
+    public function requestedReviewer(): ?JsonObject
     {
-        return $this->field('requested_reviewer', 'array', true);
+        return $this->field('requested_reviewer', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 
     public function commitId(): string
@@ -61,9 +56,8 @@ final readonly class PullRequestPayload extends Payload
         return $this->field('commit_id', 'string');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function review(): ?array
+    public function review(): ?JsonObject
     {
-        return $this->field('review', 'array', true);
+        return $this->field('review', 'object', true);
     }
 }

@@ -26,7 +26,7 @@ final readonly class PushPayload extends Payload
         return $this->field('compare_url', 'string');
     }
 
-    /** @return list<array<array-key, mixed>|null>|null */
+    /** @return list<JsonObject|null>|null */
     public function commits(): ?array
     {
         return $this->objectList('commits');
@@ -34,30 +34,26 @@ final readonly class PushPayload extends Payload
 
     public function totalCommits(): int
     {
-        return $this->field('total_commits', 'integer');
+        return $this->field('total_commits', 'int');
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function headCommit(): ?array
+    public function headCommit(): ?JsonObject
     {
-        return $this->field('head_commit', 'array', true);
+        return $this->field('head_commit', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function pusher(): ?array
+    public function pusher(): ?JsonObject
     {
-        return $this->field('pusher', 'array', true);
+        return $this->field('pusher', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 }

@@ -6,21 +6,18 @@ namespace Mahoke\GiteaWebhooks\Payloads;
 
 final readonly class ForkPayload extends Payload
 {
-    /** @return array<array-key, mixed>|null */
-    public function forkee(): ?array
+    public function forkee(): ?JsonObject
     {
-        return $this->field('forkee', 'array', true);
+        return $this->field('forkee', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function repository(): ?array
+    public function repository(): ?JsonObject
     {
-        return $this->field('repository', 'array', true);
+        return $this->field('repository', 'object', true);
     }
 
-    /** @return array<array-key, mixed>|null */
-    public function sender(): ?array
+    public function sender(): ?JsonObject
     {
-        return $this->field('sender', 'array', true);
+        return $this->field('sender', 'object', true);
     }
 }

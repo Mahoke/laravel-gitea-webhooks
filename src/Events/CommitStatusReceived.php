@@ -10,6 +10,6 @@ final readonly class CommitStatusReceived extends WebhookReceived
 {
     public function typedPayload(): CommitStatusPayload
     {
-        return new CommitStatusPayload($this->payload());
+        return CommitStatusPayload::fromJson($this->delivery->signed_body);
     }
 }

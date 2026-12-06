@@ -10,6 +10,6 @@ final readonly class ForkReceived extends WebhookReceived
 {
     public function typedPayload(): ForkPayload
     {
-        return new ForkPayload($this->payload());
+        return ForkPayload::fromJson($this->delivery->signed_body);
     }
 }

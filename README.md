@@ -53,7 +53,7 @@ use Mahoke\GiteaWebhooks\Events\WorkflowJobReceived;
 Event::listen(WorkflowJobReceived::class, function (WorkflowJobReceived $event): void {
     $payload = $event->typedPayload();
     $action = $payload->action();
-    $job = $payload->workflowJob();
+    $jobName = $payload->workflowJob()?->get('name');
     // Process the job state and conclusion.
 });
 ~~~
@@ -62,10 +62,12 @@ The event-specific classes expose the delivery and its complete payload. The del
 
 `typedPayload()` provides read-only accessors for the top-level fields of the 14 Go
 payload structs used by Gitea v28.4.0. Related events share the same payload class.
-Nested objects are PHP arrays. Nullable pointers, nil slices and omitted fields
-return null. Accessing a malformed known field throws `UnexpectedValueException`.
-Use `payload()` or `typedPayload()->toArray()` to read the complete decoded payload,
-including extra fields. Unknown events expose that data through the base payload.
+Nested objects are `JsonObject` values, and nested lists are `JsonList` values.
+`JsonObject::get()` and `JsonList::$items` expose JSON nodes, scalars and null.
+Nullable pointers, nil slices and omitted fields return null. Accessing a
+malformed known field throws `UnexpectedValueException`. The existing
+`payload()` method returns the decoded PHP array, while `typedPayload()->fields()`
+provides a typed JSON tree including any extra fields.
 
 The database scopes deduplication to the endpoint and X-Gitea-Delivery. The default job claims the row and dispatches the Laravel event in one transaction. A thrown synchronous listener rolls back the claim. Queue retries can try again. External side effects and queued listeners need their own idempotency because they can outlive that transaction. Use Laravel's after-commit dispatch for listeners that depend on committed database state.
 
