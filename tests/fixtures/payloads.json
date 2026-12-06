@@ -1,0 +1,246 @@
+{
+  "CreatePayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ref": "main",
+    "ref_type": "branch"
+  },
+  "DeletePayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "ref": "v2026",
+    "ref_type": "tag",
+    "pusher_type": "user"
+  },
+  "ForkPayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "forkee": {
+      "id": 63,
+      "full_name": "reviewer/coverage"
+    }
+  },
+  "PushPayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "ref": "refs/heads/main",
+    "before": "0000000000000000000000000000000000000000",
+    "after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "compare_url": "",
+    "commits": [
+      {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "message": "fixture"
+      }
+    ],
+    "total_commits": 1,
+    "head_commit": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "message": "fixture"
+    },
+    "pusher": {
+      "id": 1,
+      "login": "tester"
+    }
+  },
+  "IssuePayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "number": 2,
+    "issue": {
+      "id": 17,
+      "number": 2,
+      "title": "An issue"
+    },
+    "commit_id": "",
+    "changes": {
+      "title": {
+        "from": "Previous title"
+      }
+    }
+  },
+  "IssueCommentPayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "issue": {
+      "id": 17,
+      "number": 2,
+      "title": "An issue"
+    },
+    "pull_request": {
+      "id": 18,
+      "number": 3,
+      "merged": false
+    },
+    "comment": {
+      "id": 8,
+      "body": "test"
+    },
+    "is_pull": false
+  },
+  "PullRequestPayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "number": 3,
+    "pull_request": {
+      "id": 18,
+      "number": 3,
+      "merged": false
+    },
+    "requested_reviewer": {
+      "id": 2,
+      "login": "reviewer"
+    },
+    "commit_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "review": {
+      "type": "approved"
+    }
+  },
+  "WikiPayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "page": "Home",
+    "comment": "Added page"
+  },
+  "RepositoryPayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "organization": null
+  },
+  "ReleasePayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "release": {
+      "id": 42,
+      "tag_name": "v1"
+    }
+  },
+  "PackagePayload": {
+    "repository": null,
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "organization": null,
+    "package": {
+      "name": "hello",
+      "version": "1.0",
+      "type": "generic"
+    }
+  },
+  "CommitStatusPayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "commit": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "message": "fixture"
+    },
+    "context": "ci",
+    "description": "Build passed",
+    "id": 12,
+    "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "state": "success",
+    "created_at": "2026-01-02T03:04:05Z",
+    "target_url": ""
+  },
+  "WorkflowRunPayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "workflow": {
+      "id": "ci.yml"
+    },
+    "workflow_run": {
+      "id": 9,
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  },
+  "WorkflowJobPayload": {
+    "repository": {
+      "id": 62,
+      "full_name": "fixture/coverage"
+    },
+    "sender": {
+      "id": 1,
+      "login": "tester"
+    },
+    "workflow_job": {
+      "id": 21,
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  }
+}

@@ -1,0 +1,1133 @@
+{
+  "tag": "v28.4.0",
+  "revision": "0b5dfdeeeaadf6350314246c5936b53cce38170c",
+  "events": {
+    "create": {
+      "header": "create",
+      "struct": "CreatePayload",
+      "actions": [
+        null
+      ],
+      "fields": {
+        "sha": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "ref": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "ref_type": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        }
+      },
+      "class": "CreateReceived"
+    },
+    "delete": {
+      "header": "delete",
+      "struct": "DeletePayload",
+      "actions": [
+        null
+      ],
+      "fields": {
+        "ref": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "ref_type": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "pusher_type": {
+          "go_type": "PusherType",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        }
+      },
+      "class": "DeleteReceived"
+    },
+    "fork": {
+      "header": "fork",
+      "struct": "ForkPayload",
+      "actions": [
+        null
+      ],
+      "fields": {
+        "forkee": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        }
+      },
+      "class": "ForkReceived"
+    },
+    "push": {
+      "header": "push",
+      "struct": "PushPayload",
+      "actions": [
+        null
+      ],
+      "fields": {
+        "ref": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "before": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "after": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "compare_url": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "commits": {
+          "go_type": "[]*PayloadCommit",
+          "omittable": false
+        },
+        "total_commits": {
+          "go_type": "int",
+          "omittable": false
+        },
+        "head_commit": {
+          "go_type": "*PayloadCommit",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "pusher": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        }
+      },
+      "class": "PushReceived"
+    },
+    "issues": {
+      "header": "issues",
+      "struct": "IssuePayload",
+      "actions": [
+        "opened",
+        "edited",
+        "closed",
+        "reopened",
+        "deleted"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "issue": {
+          "go_type": "*Issue",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        }
+      },
+      "class": "IssueReceived"
+    },
+    "issue_assign": {
+      "header": "issues",
+      "struct": "IssuePayload",
+      "actions": [
+        "assigned",
+        "unassigned"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "issue": {
+          "go_type": "*Issue",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        }
+      },
+      "class": "IssueAssignmentReceived"
+    },
+    "issue_label": {
+      "header": "issues",
+      "struct": "IssuePayload",
+      "actions": [
+        "label_updated",
+        "label_cleared"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "issue": {
+          "go_type": "*Issue",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        }
+      },
+      "class": "IssueLabelReceived"
+    },
+    "issue_milestone": {
+      "header": "issues",
+      "struct": "IssuePayload",
+      "actions": [
+        "milestoned",
+        "demilestoned"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "issue": {
+          "go_type": "*Issue",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        }
+      },
+      "class": "IssueMilestoneReceived"
+    },
+    "issue_comment": {
+      "header": "issue_comment",
+      "struct": "IssueCommentPayload",
+      "actions": [
+        "created",
+        "edited",
+        "deleted"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueCommentAction",
+          "omittable": false
+        },
+        "issue": {
+          "go_type": "*Issue",
+          "omittable": false
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": true
+        },
+        "comment": {
+          "go_type": "*Comment",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "is_pull": {
+          "go_type": "bool",
+          "omittable": false
+        }
+      },
+      "class": "IssueCommentReceived"
+    },
+    "pull_request": {
+      "header": "pull_request",
+      "struct": "PullRequestPayload",
+      "actions": [
+        "opened",
+        "edited",
+        "closed",
+        "reopened",
+        "deleted"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "before": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "after": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": false
+        },
+        "requested_reviewer": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "review": {
+          "go_type": "*ReviewPayload",
+          "omittable": false
+        }
+      },
+      "class": "PullRequestReceived"
+    },
+    "pull_request_assign": {
+      "header": "pull_request",
+      "struct": "PullRequestPayload",
+      "actions": [
+        "assigned",
+        "unassigned"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "before": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "after": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": false
+        },
+        "requested_reviewer": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "review": {
+          "go_type": "*ReviewPayload",
+          "omittable": false
+        }
+      },
+      "class": "PullRequestAssignmentReceived"
+    },
+    "pull_request_label": {
+      "header": "pull_request",
+      "struct": "PullRequestPayload",
+      "actions": [
+        "label_updated",
+        "label_cleared"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "before": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "after": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": false
+        },
+        "requested_reviewer": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "review": {
+          "go_type": "*ReviewPayload",
+          "omittable": false
+        }
+      },
+      "class": "PullRequestLabelReceived"
+    },
+    "pull_request_milestone": {
+      "header": "pull_request",
+      "struct": "PullRequestPayload",
+      "actions": [
+        "milestoned",
+        "demilestoned"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "before": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "after": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": false
+        },
+        "requested_reviewer": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "review": {
+          "go_type": "*ReviewPayload",
+          "omittable": false
+        }
+      },
+      "class": "PullRequestMilestoneReceived"
+    },
+    "pull_request_comment": {
+      "header": "issue_comment",
+      "struct": "IssueCommentPayload",
+      "actions": [
+        "created",
+        "edited",
+        "deleted"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueCommentAction",
+          "omittable": false
+        },
+        "issue": {
+          "go_type": "*Issue",
+          "omittable": false
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": true
+        },
+        "comment": {
+          "go_type": "*Comment",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "is_pull": {
+          "go_type": "bool",
+          "omittable": false
+        }
+      },
+      "class": "PullRequestCommentReceived"
+    },
+    "pull_request_review_approved": {
+      "header": "pull_request_approved",
+      "struct": "PullRequestPayload",
+      "actions": [
+        "reviewed"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "before": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "after": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": false
+        },
+        "requested_reviewer": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "review": {
+          "go_type": "*ReviewPayload",
+          "omittable": false
+        }
+      },
+      "class": "PullRequestReviewApprovedReceived"
+    },
+    "pull_request_review_rejected": {
+      "header": "pull_request_rejected",
+      "struct": "PullRequestPayload",
+      "actions": [
+        "reviewed"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "before": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "after": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": false
+        },
+        "requested_reviewer": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "review": {
+          "go_type": "*ReviewPayload",
+          "omittable": false
+        }
+      },
+      "class": "PullRequestReviewRejectedReceived"
+    },
+    "pull_request_review_comment": {
+      "header": "pull_request_comment",
+      "struct": "PullRequestPayload",
+      "actions": [
+        "reviewed"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "before": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "after": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": false
+        },
+        "requested_reviewer": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "review": {
+          "go_type": "*ReviewPayload",
+          "omittable": false
+        }
+      },
+      "class": "PullRequestReviewCommentReceived"
+    },
+    "pull_request_sync": {
+      "header": "pull_request",
+      "struct": "PullRequestPayload",
+      "actions": [
+        "synchronized"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "before": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "after": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": false
+        },
+        "requested_reviewer": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "review": {
+          "go_type": "*ReviewPayload",
+          "omittable": false
+        }
+      },
+      "class": "PullRequestSyncReceived"
+    },
+    "pull_request_review_request": {
+      "header": "pull_request",
+      "struct": "PullRequestPayload",
+      "actions": [
+        "review_requested",
+        "review_request_removed"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookIssueAction",
+          "omittable": false
+        },
+        "before": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "after": {
+          "go_type": "string",
+          "omittable": true
+        },
+        "number": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": false
+        },
+        "requested_reviewer": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "commit_id": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "review": {
+          "go_type": "*ReviewPayload",
+          "omittable": false
+        }
+      },
+      "class": "PullRequestReviewRequestReceived"
+    },
+    "wiki": {
+      "header": "wiki",
+      "struct": "WikiPayload",
+      "actions": [
+        "created",
+        "edited",
+        "deleted"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookWikiAction",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "page": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "comment": {
+          "go_type": "string",
+          "omittable": false
+        }
+      },
+      "class": "WikiReceived"
+    },
+    "repository": {
+      "header": "repository",
+      "struct": "RepositoryPayload",
+      "actions": [
+        "created",
+        "renamed",
+        "deleted"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookRepoAction",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "organization": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "changes": {
+          "go_type": "*ChangesPayload",
+          "omittable": true
+        }
+      },
+      "class": "RepositoryReceived"
+    },
+    "release": {
+      "header": "release",
+      "struct": "ReleasePayload",
+      "actions": [
+        "published",
+        "updated",
+        "deleted"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookReleaseAction",
+          "omittable": false
+        },
+        "release": {
+          "go_type": "*Release",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        }
+      },
+      "class": "ReleaseReceived"
+    },
+    "package": {
+      "header": "package",
+      "struct": "PackagePayload",
+      "actions": [
+        "created",
+        "deleted"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "HookPackageAction",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "package": {
+          "go_type": "*Package",
+          "omittable": false
+        },
+        "organization": {
+          "go_type": "*Organization",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        }
+      },
+      "class": "PackageReceived"
+    },
+    "status": {
+      "header": "status",
+      "struct": "CommitStatusPayload",
+      "actions": [
+        null
+      ],
+      "fields": {
+        "commit": {
+          "go_type": "*PayloadCommit",
+          "omittable": false
+        },
+        "context": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "created_at": {
+          "go_type": "time.Time",
+          "omittable": false
+        },
+        "description": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "id": {
+          "go_type": "int64",
+          "omittable": false
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        },
+        "sha": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "state": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "target_url": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "updated_at": {
+          "go_type": "*time.Time",
+          "omittable": false
+        }
+      },
+      "class": "CommitStatusReceived"
+    },
+    "workflow_run": {
+      "header": "workflow_run",
+      "struct": "WorkflowRunPayload",
+      "actions": [
+        "requested",
+        "in_progress",
+        "completed"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "workflow": {
+          "go_type": "*ActionWorkflow",
+          "omittable": false
+        },
+        "workflow_run": {
+          "go_type": "*ActionWorkflowRun",
+          "omittable": false
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": true
+        },
+        "organization": {
+          "go_type": "*Organization",
+          "omittable": true
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        }
+      },
+      "class": "WorkflowRunReceived"
+    },
+    "workflow_job": {
+      "header": "workflow_job",
+      "struct": "WorkflowJobPayload",
+      "actions": [
+        "queued",
+        "waiting",
+        "in_progress",
+        "completed"
+      ],
+      "fields": {
+        "action": {
+          "go_type": "string",
+          "omittable": false
+        },
+        "workflow_job": {
+          "go_type": "*ActionWorkflowJob",
+          "omittable": false
+        },
+        "pull_request": {
+          "go_type": "*PullRequest",
+          "omittable": true
+        },
+        "organization": {
+          "go_type": "*Organization",
+          "omittable": true
+        },
+        "repository": {
+          "go_type": "*Repository",
+          "omittable": false
+        },
+        "sender": {
+          "go_type": "*User",
+          "omittable": false
+        }
+      },
+      "class": "WorkflowJobReceived"
+    }
+  }
+}
