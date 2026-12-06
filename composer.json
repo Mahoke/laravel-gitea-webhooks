@@ -1,0 +1,52 @@
+{
+    "name": "mahoke/laravel-gitea-webhooks",
+    "description": "Receive native Gitea webhooks in Laravel using Spatie Webhook Client",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^13.0",
+        "illuminate/contracts": "^13.0",
+        "illuminate/routing": "^13.0",
+        "spatie/laravel-webhook-client": "^3.7"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.32.3",
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^12.5",
+        "phpstan/phpstan": "^2.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mahoke\\GiteaWebhooks\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mahoke\\GiteaWebhooks\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Mahoke\\GiteaWebhooks\\GiteaWebhookServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "quality": "@php vendor/bin/pint --test",
+        "fix": "@php vendor/bin/pint",
+        "analyse": "phpstan analyse --no-progress --memory-limit=512M",
+        "coverage": [
+            "@putenv XDEBUG_MODE=coverage",
+            "@php -d memory_limit=512M vendor/bin/phpunit --path-coverage --coverage-text --coverage-php .phpunit.cache/coverage.php",
+            "@php tests/check-coverage.php"
+        ],
+        "check": [
+            "@test",
+            "@quality",
+            "@analyse",
+            "@coverage"
+        ]
+    }
+}

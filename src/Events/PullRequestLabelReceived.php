@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Mahoke\GiteaWebhooks\Events;
+
+use Mahoke\GiteaWebhooks\Payloads\PullRequestPayload;
+
+final readonly class PullRequestLabelReceived extends WebhookReceived
+{
+    public function payload(): PullRequestPayload
+    {
+        return PullRequestPayload::fromJson($this->delivery->signed_body);
+    }
+}

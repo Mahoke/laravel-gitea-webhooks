@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Mahoke\GiteaWebhooks\Events;
+
+use Mahoke\GiteaWebhooks\Payloads\IssuePayload;
+
+final readonly class IssueLabelReceived extends WebhookReceived
+{
+    public function payload(): IssuePayload
+    {
+        return IssuePayload::fromJson($this->delivery->signed_body);
+    }
+}
