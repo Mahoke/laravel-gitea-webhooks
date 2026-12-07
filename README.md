@@ -16,12 +16,21 @@ Set `GITEA_WEBHOOK_SECRET` in your application's environment. In Gitea, add a **
 Register a listener in the `boot()` method of your application's service provider.
 
 ~~~php
-use IlluminateSupportFacadesEvent;
+namespace App\Providers;
+
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\ServiceProvider;
 use Mahoke\GiteaWebhooks\Events\PushReceived;
 
-Event::listen(PushReceived::class, function (PushReceived $event): void {
-    logger()->info('Gitea push', ['ref' => $event->payload()->ref()]);
-});
+class AppServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        Event::listen(PushReceived::class, function (PushReceived $event): void {
+            logger()->info('Gitea push', ['ref' => $event->payload()->ref()]);
+        });
+    }
+}
 ~~~
 
 `payload()` returns the event-specific payload object. Use `rawPayload()` for the decoded array or `$event->delivery->signed_body` for the original signed JSON.
